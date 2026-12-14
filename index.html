@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PintorPro • Medidas, Rendimentos e Diluição</title>
+    <meta name="theme-color" content="#1e40af">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PintorPro">
+    <title>PintorPro • Medidas, Rendimentos, Diluição, Clientes & Agenda</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter para máxima legibilidade -->
@@ -71,6 +75,10 @@
             opacity: 1;
             height: 36px;
         }
+        input[type="date"],
+        input[type="time"] {
+            color-scheme: dark;
+        }
         .fade-in {
             animation: fadeIn 0.25s ease-out forwards;
         }
@@ -85,11 +93,39 @@
     <!-- Notificação Toast Customizada -->
     <div id="toast-container" class="fixed top-4 right-4 left-4 md:left-auto md:w-96 z-50 pointer-events-none flex flex-col gap-2"></div>
 
+    <!-- Modal de Ajuda para Instalar no Celular (iOS / Fallback) -->
+    <div id="install-help-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-goldYellow-400/60 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 fade-in">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-black text-goldYellow-300 flex items-center gap-2">
+                    <i class="fa-solid fa-mobile-screen-button"></i> Instalar PintorPro no Celular
+                </h3>
+                <button onclick="closeInstallModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2">✕</button>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                Para deixar o <strong class="text-white">PintorPro</strong> na tela inicial do seu celular como aplicativo:
+            </p>
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3 text-sm text-slate-200">
+                <div>
+                    <strong class="text-sky-300 block mb-0.5">Android (Chrome / Edge):</strong>
+                    Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior e escolha <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.
+                </div>
+                <div class="border-t border-slate-800 pt-2.5">
+                    <strong class="text-orange-300 block mb-0.5">iPhone / iPad (Safari):</strong>
+                    Toque no botão <strong>Compartilhar</strong> (quadrado com seta para cima) e depois em <strong>"Adicionar à Tela de Início"</strong>.
+                </div>
+            </div>
+            <button onclick="closeInstallModal()" class="w-full bg-goldYellow-400 hover:bg-goldYellow-300 text-slate-950 font-black py-3 rounded-2xl transition">
+                Entendi
+            </button>
+        </div>
+    </div>
+
     <!-- Cabeçalho Vibrante -->
     <header class="bg-gradient-to-r from-cobalt-800 via-cobalt-700 to-creativePurple-700 text-white shadow-xl sticky top-0 z-30 border-b border-white/15">
-        <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="bg-goldYellow-400 text-slate-950 w-11 h-11 rounded-2xl flex items-center justify-center shadow-md transform -rotate-3">
+                <div class="bg-goldYellow-400 text-slate-950 w-11 h-11 rounded-2xl flex items-center justify-center shadow-md transform -rotate-3 shrink-0">
                     <i class="fa-solid fa-paint-roller text-2xl"></i>
                 </div>
                 <div>
@@ -97,44 +133,62 @@
                         Pintor<span class="text-goldYellow-400">Pro</span>
                     </h1>
                     <p class="text-xs md:text-sm text-cobalt-100 font-medium mt-0.5">
-                        Medidas • Rendimentos • Diluição Técnica
+                        Medidas • Rendimentos • Diluição • Clientes & Agenda
                     </p>
                 </div>
             </div>
 
-            <!-- Indicador Rápido de Metragem Total Ativa -->
-            <div class="bg-slate-950/60 backdrop-blur-sm border border-goldYellow-400/50 rounded-2xl px-3.5 py-1.5 text-right">
-                <span class="block text-[11px] uppercase tracking-wider text-goldYellow-300 font-bold">Área Ativa</span>
-                <span id="header-total-area" class="text-lg md:text-xl font-black text-goldYellow-300">0,00 m²</span>
+            <!-- Botões Instalar App + Compartilhar App + Área Ativa -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" id="btn-install-app" onclick="handleInstallClick()" class="bg-emeraldGreen-500 hover:bg-emeraldGreen-400 active:scale-95 text-slate-950 font-black text-xs md:text-sm px-3.5 py-2 rounded-2xl shadow-md flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Instalar App</span>
+                </button>
+                <button type="button" id="btn-share-app" onclick="shareApp()" class="bg-sky-500 hover:bg-sky-400 active:scale-95 text-slate-950 font-black text-xs md:text-sm px-3.5 py-2 rounded-2xl shadow-md flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span>Compartilhar</span>
+                </button>
+                <div class="bg-slate-950/70 backdrop-blur-sm border border-goldYellow-400/50 rounded-2xl px-3 py-1.5 text-right">
+                    <span class="block text-[10px] uppercase tracking-wider text-goldYellow-300 font-bold">Área Ativa</span>
+                    <span id="header-total-area" class="text-base md:text-lg font-black text-goldYellow-300">0,00 m²</span>
+                </div>
             </div>
         </div>
 
         <!-- Navegação Desktop (Topo) -->
-        <nav class="hidden md:block bg-slate-950/70 border-t border-white/10">
-            <div class="max-w-5xl mx-auto px-4 py-2 grid grid-cols-5 gap-2">
-                <button onclick="switchTab('area')" data-tab="area" class="nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm transition-all bg-goldYellow-400 text-slate-950 shadow">
-                    <i class="fa-solid fa-ruler-combined text-base"></i> 1. Medidas (m²)
+        <nav class="hidden md:block bg-slate-950/75 border-t border-white/10">
+            <div class="max-w-6xl mx-auto px-4 py-2 grid grid-cols-7 gap-1.5">
+                <button onclick="switchTab('area')" data-tab="area" class="nav-btn-desktop flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl font-bold text-xs lg:text-sm transition-all bg-goldYellow-400 text-slate-950 shadow">
+                    <i class="fa-solid fa-ruler-combined"></i> 1. Medidas
                 </button>
-                <button onclick="switchTab('tinta')" data-tab="tinta" class="nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm transition-all text-slate-200 hover:bg-slate-800">
-                    <i class="fa-solid fa-fill-drip text-base"></i> 2. Tinta & Diluição
+                <button onclick="switchTab('tinta')" data-tab="tinta" class="nav-btn-desktop flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl font-bold text-xs lg:text-sm transition-all text-slate-200 hover:bg-slate-800">
+                    <i class="fa-solid fa-fill-drip"></i> 2. Tintas
                 </button>
-                <button onclick="switchTab('massa')" data-tab="massa" class="nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm transition-all text-slate-200 hover:bg-slate-800">
-                    <i class="fa-solid fa-trowel text-base"></i> 3. Massa Corrida
+                <button onclick="switchTab('massa')" data-tab="massa" class="nav-btn-desktop flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl font-bold text-xs lg:text-sm transition-all text-slate-200 hover:bg-slate-800">
+                    <i class="fa-solid fa-trowel"></i> 3. Massas
                 </button>
-                <button onclick="switchTab('guia')" data-tab="guia" class="nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm transition-all text-slate-200 hover:bg-slate-800">
-                    <i class="fa-solid fa-book-open text-base"></i> 4. Guia Técnico
+                <button onclick="switchTab('clientes')" data-tab="clientes" class="nav-btn-desktop flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl font-bold text-xs lg:text-sm transition-all text-slate-200 hover:bg-slate-800">
+                    <i class="fa-solid fa-address-book"></i> 4. Clientes
                 </button>
-                <button onclick="switchTab('resumo')" data-tab="resumo" class="nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm transition-all text-slate-200 hover:bg-slate-800">
-                    <i class="fa-solid fa-share-nodes text-base"></i> 5. Lista Final
+                <button onclick="switchTab('agenda')" data-tab="agenda" class="nav-btn-desktop flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl font-bold text-xs lg:text-sm transition-all text-slate-200 hover:bg-slate-800">
+                    <i class="fa-solid fa-calendar-check"></i> 5. Agenda
+                </button>
+                <button onclick="switchTab('guia')" data-tab="guia" class="nav-btn-desktop flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl font-bold text-xs lg:text-sm transition-all text-slate-200 hover:bg-slate-800">
+                    <i class="fa-solid fa-book-open"></i> 6. Guia
+                </button>
+                <button onclick="switchTab('resumo')" data-tab="resumo" class="nav-btn-desktop flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl font-bold text-xs lg:text-sm transition-all text-slate-200 hover:bg-slate-800">
+                    <i class="fa-solid fa-clipboard-list"></i> 7. Lista
                 </button>
             </div>
         </nav>
     </header>
 
     <!-- Conteúdo Principal -->
-    <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
+    <main class="max-w-6xl mx-auto px-4 pt-5 space-y-6">
 
-        <!-- ABA 1: CALCULADORA DE ÁREA (m²) E DESCONTOS -->
+        <!-- ========================================================= -->
+        <!-- ABA 1: CALCULADORA DE ÁREA (m²) E DESCONTOS                -->
+        <!-- ========================================================= -->
         <section id="tab-area" class="tab-content fade-in space-y-5">
             <div class="bg-gradient-to-br from-cobalt-700 via-cobalt-800 to-slate-900 text-white rounded-3xl p-5 md:p-6 shadow-xl border-2 border-cobalt-500/40 border-b-4 border-b-goldYellow-400">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -303,7 +357,9 @@
             </div>
         </section>
 
-        <!-- ABA 2: CALCULADORA DE RENDIMENTO DE TINTAS & DILUIÇÃO -->
+        <!-- ========================================================= -->
+        <!-- ABA 2: CALCULADORA DE RENDIMENTO DE TINTAS & DILUIÇÃO     -->
+        <!-- ========================================================= -->
         <section id="tab-tinta" class="tab-content hidden fade-in space-y-5">
             <div class="bg-gradient-to-r from-vibrantOrange-600 to-amber-700 text-white rounded-3xl p-5 md:p-6 shadow-lg border border-orange-400/30">
                 <span class="inline-block bg-slate-950 text-goldYellow-300 text-xs font-black uppercase px-3 py-1 rounded-full mb-2">
@@ -413,7 +469,9 @@
             </div>
         </section>
 
-        <!-- ABA 3: CALCULADORA DE MASSA CORRIDA (PVA) E ACRÍLICA -->
+        <!-- ========================================================= -->
+        <!-- ABA 3: CALCULADORA DE MASSA CORRIDA (PVA) E ACRÍLICA      -->
+        <!-- ========================================================= -->
         <section id="tab-massa" class="tab-content hidden fade-in space-y-5">
             <div class="bg-gradient-to-r from-emeraldGreen-700 to-teal-800 text-white rounded-3xl p-5 md:p-6 shadow-lg border border-emeraldGreen-400/30">
                 <span class="inline-block bg-slate-950 text-emeraldGreen-400 text-xs font-black uppercase px-3 py-1 rounded-full mb-2">
@@ -516,11 +574,169 @@
             </div>
         </section>
 
-        <!-- ABA 4: GUIA TÉCNICO DE PINTURA DE PAREDES -->
+        <!-- ========================================================= -->
+        <!-- ABA 4: CADASTRO DE CLIENTES (ENDEREÇO + TELEFONE/WHATSAPP) -->
+        <!-- ========================================================= -->
+        <section id="tab-clientes" class="tab-content hidden fade-in space-y-5">
+            <div class="bg-gradient-to-r from-cobalt-700 to-sky-700 text-white rounded-3xl p-5 md:p-6 shadow-lg border border-sky-400/30">
+                <span class="inline-block bg-slate-950 text-sky-300 text-xs font-black uppercase px-3 py-1 rounded-full mb-2">
+                    Cadastro de Clientes
+                </span>
+                <h2 class="text-2xl md:text-3xl font-black">Clientes, Endereços & WhatsApp</h2>
+                <p class="text-sky-50 text-sm md:text-base mt-1">
+                    Salve os dados do cliente, endereço da obra e telefone/WhatsApp para contato rápido e agendamento.
+                </p>
+            </div>
+
+            <div class="bg-slate-900 rounded-3xl p-5 md:p-6 shadow-lg border-2 border-sky-500/30 space-y-4">
+                <h3 class="text-lg md:text-xl font-black text-sky-300 flex items-center gap-2">
+                    <span class="bg-sky-950 text-sky-300 border border-sky-500/40 w-8 h-8 rounded-xl flex items-center justify-center">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </span>
+                    Adicionar Novo Cliente
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">Nome Completo do Cliente *</label>
+                        <input type="text" id="cli-name" placeholder="Ex: Carlos Eduardo" class="w-full text-base font-bold bg-slate-950 text-white placeholder-slate-500 border-2 border-slate-700 focus:border-sky-400 rounded-2xl px-4 py-3 outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">Telefone / WhatsApp *</label>
+                        <input type="tel" id="cli-phone" placeholder="Ex: (84) 99999-1234" class="w-full text-base font-extrabold bg-slate-950 text-goldYellow-300 placeholder-slate-500 border-2 border-slate-700 focus:border-sky-400 rounded-2xl px-4 py-3 outline-none transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-200 mb-1.5">Endereço Completo da Obra *</label>
+                    <input type="text" id="cli-address" placeholder="Ex: Rua Principal, 245 - Bairro Centro, Casa B" class="w-full text-base font-semibold bg-slate-950 text-white placeholder-slate-500 border-2 border-slate-700 focus:border-sky-400 rounded-2xl px-4 py-3 outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-200 mb-1.5">Observações da Obra (Opcional)</label>
+                    <input type="text" id="cli-notes" placeholder="Ex: Portão azul, cachorro calmo, agendar de manhã" class="w-full text-sm font-semibold bg-slate-950 text-slate-200 placeholder-slate-500 border-2 border-slate-700 focus:border-sky-400 rounded-2xl px-4 py-3 outline-none transition">
+                </div>
+
+                <button type="button" onclick="addClient()" class="w-full bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 font-black text-base md:text-lg py-3.5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-floppy-disk"></i> Salvar Cliente
+                </button>
+            </div>
+
+            <!-- Lista de Clientes Salvos -->
+            <div class="bg-slate-900 rounded-3xl p-5 md:p-6 shadow-lg border border-slate-800 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <h3 class="text-lg font-black text-white flex items-center gap-2">
+                        <i class="fa-solid fa-users text-sky-400"></i> Clientes Cadastrados (<span id="clients-count">0</span>)
+                    </h3>
+                    <input type="text" id="cli-search" oninput="renderClients()" placeholder="Buscar nome, bairro ou telefone..." class="text-sm font-semibold bg-slate-950 text-white placeholder-slate-500 border-2 border-slate-700 focus:border-sky-400 rounded-xl px-3.5 py-2 outline-none sm:w-72">
+                </div>
+
+                <div id="clients-list" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ABA 5: AGENDAMENTO DE OBRAS E VISITAS                       -->
+        <!-- ========================================================= -->
+        <section id="tab-agenda" class="tab-content hidden fade-in space-y-5">
+            <div class="bg-gradient-to-r from-creativePurple-700 via-fuchsia-700 to-vibrantOrange-600 text-white rounded-3xl p-5 md:p-6 shadow-lg border border-purple-400/30">
+                <span class="inline-block bg-slate-950 text-goldYellow-300 text-xs font-black uppercase px-3 py-1 rounded-full mb-2">
+                    Agenda de Serviços
+                </span>
+                <h2 class="text-2xl md:text-3xl font-black">Agendamento de Obras & Visitas</h2>
+                <p class="text-purple-50 text-sm md:text-base mt-1">
+                    Organize medições, aplicação de massa, pinturas e retoques com data, hora e confirmação no WhatsApp.
+                </p>
+            </div>
+
+            <div class="bg-slate-900 rounded-3xl p-5 md:p-6 shadow-lg border-2 border-creativePurple-500/30 space-y-4">
+                <h3 class="text-lg md:text-xl font-black text-purple-300 flex items-center gap-2">
+                    <span class="bg-purple-950 text-purple-300 border border-purple-500/40 w-8 h-8 rounded-xl flex items-center justify-center">
+                        <i class="fa-solid fa-calendar-plus"></i>
+                    </span>
+                    Novo Agendamento
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">Cliente Cadastrado</label>
+                        <select id="ag-client-select" onchange="onSelectClientForAppointment()" class="w-full text-base font-bold bg-slate-950 text-white border-2 border-slate-700 focus:border-creativePurple-500 rounded-2xl px-4 py-3 outline-none">
+                            <option value="">-- Selecionar cliente salvo (opcional) --</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">Nome do Cliente / Obra *</label>
+                        <input type="text" id="ag-client-name" placeholder="Ex: João Silva - Casa" class="w-full text-base font-bold bg-slate-950 text-white placeholder-slate-500 border-2 border-slate-700 focus:border-creativePurple-500 rounded-2xl px-4 py-3 outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">Data *</label>
+                        <input type="date" id="ag-date" class="w-full text-base font-extrabold bg-slate-950 text-goldYellow-300 border-2 border-slate-700 focus:border-creativePurple-500 rounded-2xl px-4 py-3 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">Horário *</label>
+                        <input type="time" id="ag-time" value="08:00" class="w-full text-base font-extrabold bg-slate-950 text-goldYellow-300 border-2 border-slate-700 focus:border-creativePurple-500 rounded-2xl px-4 py-3 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">Tipo de Serviço</label>
+                        <select id="ag-service" class="w-full text-base font-bold bg-slate-950 text-white border-2 border-slate-700 focus:border-creativePurple-500 rounded-2xl px-4 py-3 outline-none">
+                            <option value="Medição e Avaliação (m²)">Medição e Avaliação (m²)</option>
+                            <option value="Preparação e Lixamento">Preparação e Lixamento</option>
+                            <option value="Aplicação de Massa Corrida/Acrílica">Aplicação de Massa Corrida/Acrílica</option>
+                            <option value="Pintura de Paredes / Teto">Pintura de Paredes / Teto</option>
+                            <option value="Pintura Externa / Fachada">Pintura Externa / Fachada</option>
+                            <option value="Retoque e Entrega">Retoque e Entrega</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">Telefone / WhatsApp</label>
+                        <input type="tel" id="ag-phone" placeholder="Ex: (84) 99999-1234" class="w-full text-base font-bold bg-slate-950 text-sky-300 placeholder-slate-500 border-2 border-slate-700 focus:border-creativePurple-500 rounded-2xl px-4 py-3 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">Endereço da Obra</label>
+                        <input type="text" id="ag-address" placeholder="Rua, número, bairro..." class="w-full text-base font-semibold bg-slate-950 text-white placeholder-slate-500 border-2 border-slate-700 focus:border-creativePurple-500 rounded-2xl px-4 py-3 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-200 mb-1.5">Detalhes / Materiais Previstos</label>
+                    <input type="text" id="ag-notes" placeholder="Ex: Levar rolo lã 19mm, lixa 180 e conferir metragem da sala" class="w-full text-sm font-semibold bg-slate-950 text-slate-200 placeholder-slate-500 border-2 border-slate-700 focus:border-creativePurple-500 rounded-2xl px-4 py-3 outline-none">
+                </div>
+
+                <button type="button" onclick="addAppointment()" class="w-full bg-creativePurple-600 hover:bg-creativePurple-500 active:scale-[0.99] text-white font-black text-base md:text-lg py-3.5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-calendar-check"></i> Agendar Serviço
+                </button>
+            </div>
+
+            <!-- Lista de Agendamentos -->
+            <div class="bg-slate-900 rounded-3xl p-5 md:p-6 shadow-lg border border-slate-800 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-lg font-black text-white flex items-center gap-2">
+                        <i class="fa-solid fa-clock text-goldYellow-400"></i> Serviços Agendados (<span id="appointments-count">0</span>)
+                    </h3>
+                    <div class="flex gap-1.5">
+                        <button type="button" onclick="setAgendaFilter('all')" data-agfilter="all" class="ag-filter-btn text-xs font-extrabold px-3 py-1.5 rounded-xl bg-goldYellow-400 text-slate-950">Todos</button>
+                        <button type="button" onclick="setAgendaFilter('pendente')" data-agfilter="pendente" class="ag-filter-btn text-xs font-extrabold px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">Agendados</button>
+                        <button type="button" onclick="setAgendaFilter('concluido')" data-agfilter="concluido" class="ag-filter-btn text-xs font-extrabold px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">Concluídos</button>
+                    </div>
+                </div>
+
+                <div id="appointments-list" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ABA 6: GUIA TÉCNICO DE PINTURA DE PAREDES                 -->
+        <!-- ========================================================= -->
         <section id="tab-guia" class="tab-content hidden fade-in space-y-5">
             <div class="bg-gradient-to-r from-creativePurple-700 to-indigo-800 text-white rounded-3xl p-5 md:p-6 shadow-lg border border-purple-400/30">
                 <span class="inline-block bg-goldYellow-400 text-slate-950 text-xs font-black uppercase px-3 py-1 rounded-full mb-2">
-                    Passo 4 • Boas Práticas de Obra
+                    Boas Práticas de Obra
                 </span>
                 <h2 class="text-2xl md:text-3xl font-black">Guia Técnico Completo do Pintor</h2>
                 <p class="text-purple-100 text-sm md:text-base mt-1">
@@ -610,11 +826,13 @@
             </div>
         </section>
 
-        <!-- ABA 5: LISTA FINAL TÉCNICA (SEM PREÇOS) -->
+        <!-- ========================================================= -->
+        <!-- ABA 7: LISTA FINAL TÉCNICA (SEM PREÇOS)                   -->
+        <!-- ========================================================= -->
         <section id="tab-resumo" class="tab-content hidden fade-in space-y-5">
             <div class="bg-gradient-to-r from-cobalt-700 to-emeraldGreen-700 text-white rounded-3xl p-5 md:p-6 shadow-lg border border-white/15">
                 <span class="inline-block bg-goldYellow-400 text-slate-950 text-xs font-black uppercase px-3 py-1 rounded-full mb-2">
-                    Passo 5 • Relatório Técnico Sem Valores
+                    Relatório Técnico Sem Valores
                 </span>
                 <h2 class="text-2xl md:text-3xl font-black">Resumo de Metragens, Rendimentos e Diluição</h2>
                 <p class="text-cobalt-100 text-sm md:text-base mt-1">
@@ -648,25 +866,33 @@
 
     <!-- Navegação Inferior Mobile -->
     <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-slate-950/95 backdrop-blur-md border-t-2 border-slate-800 z-40 shadow-2xl">
-        <div class="grid grid-cols-5 px-1 py-1.5">
-            <button onclick="switchTab('area')" data-tab="area" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-goldYellow-300 bg-cobalt-950 border border-goldYellow-400/40 font-extrabold text-[11px] transition">
-                <i class="fa-solid fa-ruler-combined text-base mb-0.5"></i>
+        <div class="grid grid-cols-7 px-0.5 py-1.5">
+            <button onclick="switchTab('area')" data-tab="area" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-goldYellow-300 bg-cobalt-950 border border-goldYellow-400/40 font-extrabold text-[10px] transition">
+                <i class="fa-solid fa-ruler-combined text-sm mb-0.5"></i>
                 <span>Medidas</span>
             </button>
-            <button onclick="switchTab('tinta')" data-tab="tinta" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[11px] transition">
-                <i class="fa-solid fa-fill-drip text-base mb-0.5"></i>
+            <button onclick="switchTab('tinta')" data-tab="tinta" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[10px] transition">
+                <i class="fa-solid fa-fill-drip text-sm mb-0.5"></i>
                 <span>Tintas</span>
             </button>
-            <button onclick="switchTab('massa')" data-tab="massa" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[11px] transition">
-                <i class="fa-solid fa-trowel text-base mb-0.5"></i>
+            <button onclick="switchTab('massa')" data-tab="massa" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[10px] transition">
+                <i class="fa-solid fa-trowel text-sm mb-0.5"></i>
                 <span>Massas</span>
             </button>
-            <button onclick="switchTab('guia')" data-tab="guia" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[11px] transition">
-                <i class="fa-solid fa-book-open text-base mb-0.5"></i>
+            <button onclick="switchTab('clientes')" data-tab="clientes" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[10px] transition">
+                <i class="fa-solid fa-address-book text-sm mb-0.5"></i>
+                <span>Clientes</span>
+            </button>
+            <button onclick="switchTab('agenda')" data-tab="agenda" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[10px] transition">
+                <i class="fa-solid fa-calendar-check text-sm mb-0.5"></i>
+                <span>Agenda</span>
+            </button>
+            <button onclick="switchTab('guia')" data-tab="guia" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[10px] transition">
+                <i class="fa-solid fa-book-open text-sm mb-0.5"></i>
                 <span>Guia</span>
             </button>
-            <button onclick="switchTab('resumo')" data-tab="resumo" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[11px] transition">
-                <i class="fa-solid fa-share-nodes text-base mb-0.5"></i>
+            <button onclick="switchTab('resumo')" data-tab="resumo" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[10px] transition">
+                <i class="fa-solid fa-clipboard-list text-sm mb-0.5"></i>
                 <span>Lista</span>
             </button>
         </div>
@@ -747,15 +973,114 @@
             selectedPaintId: 'acrilica_std',
             paintCoats: 2,
             massaType: 'pva',
-            massaCoats: 2
+            massaCoats: 2,
+            clients: [],
+            appointments: [],
+            agendaFilter: 'all'
         };
+
+        let deferredInstallPrompt = null;
+
+        // Registra manifesto dinâmico para suporte PWA no navegador/GitHub Pages
+        function setupDynamicManifest() {
+            try {
+                const iconSvg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#1e40af"/><circle cx="96" cy="96" r="56" fill="#facc15"/><text x="96" y="114" font-size="64" text-anchor="middle" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold">P</text></svg>`);
+                const manifest = {
+                    name: 'PintorPro • Medidas, Rendimentos e Agenda',
+                    short_name: 'PintorPro',
+                    start_url: window.location.href,
+                    display: 'standalone',
+                    background_color: '#090d16',
+                    theme_color: '#1e40af',
+                    icons: [
+                        {
+                            src: `data:image/svg+xml,${iconSvg}`,
+                            sizes: '192x192',
+                            type: 'image/svg+xml',
+                            purpose: 'any maskable'
+                        }
+                    ]
+                };
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+                const manifestUrl = URL.createObjectURL(blob);
+                const link = document.createElement('link');
+                link.rel = 'manifest';
+                link.href = manifestUrl;
+                document.head.appendChild(link);
+            } catch (e) {
+                console.warn('Manifesto não aplicado:', e);
+            }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const btn = document.getElementById('btn-install-app');
+            if (btn) {
+                btn.classList.remove('bg-emeraldGreen-500');
+                btn.classList.add('bg-goldYellow-400', 'animate-pulse');
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            showToast('PintorPro instalado com sucesso!', 'success');
+        });
+
+        async function handleInstallClick() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const choice = await deferredInstallPrompt.userChoice;
+                deferredInstallPrompt = null;
+                const btn = document.getElementById('btn-install-app');
+                if (btn) btn.classList.remove('animate-pulse');
+                if (choice && choice.outcome === 'accepted') {
+                    showToast('Instalando PintorPro no dispositivo...', 'success');
+                }
+            } else {
+                document.getElementById('install-help-modal').classList.remove('hidden');
+            }
+        }
+
+        function closeInstallModal() {
+            document.getElementById('install-help-modal').classList.add('hidden');
+        }
+
+        async function shareApp() {
+            const shareData = {
+                title: 'PintorPro • Medidas, Rendimentos e Diluição',
+                text: 'Confira o PintorPro: calculadora de m², rendimento e diluição de tintas, massa corrida/acrílica, clientes e agenda de obras!',
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                    showToast('Link do PintorPro compartilhado!', 'success');
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+
+            const linkToCopy = window.location.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(linkToCopy)
+                    .then(() => showToast('Link do app copiado para compartilhar!', 'success'))
+                    .catch(() => fallbackCopy(linkToCopy, 'Link do app copiado!'));
+            } else {
+                fallbackCopy(linkToCopy, 'Link do app copiado!');
+            }
+        }
 
         function loadState() {
             try {
-                const saved = localStorage.getItem('pintorpro_state_v1');
+                const saved = localStorage.getItem('pintorpro_state_v2') || localStorage.getItem('pintorpro_state_v1');
                 if (saved) {
                     const parsed = JSON.parse(saved);
                     state = { ...state, ...parsed };
+                    if (!Array.isArray(state.clients)) state.clients = [];
+                    if (!Array.isArray(state.appointments)) state.appointments = [];
                 }
             } catch (e) {
                 console.warn('Erro ao carregar dados salvos:', e);
@@ -764,7 +1089,7 @@
 
         function saveState() {
             try {
-                localStorage.setItem('pintorpro_state_v1', JSON.stringify(state));
+                localStorage.setItem('pintorpro_state_v2', JSON.stringify(state));
             } catch (e) {
                 console.warn('Erro ao salvar dados:', e);
             }
@@ -805,6 +1130,14 @@
             });
         }
 
+        function cleanPhoneDigits(phone) {
+            let digits = String(phone || '').replace(/\D/g, '');
+            if (digits.length === 10 || digits.length === 11) {
+                digits = '55' + digits;
+            }
+            return digits;
+        }
+
         function switchTab(tabName) {
             document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
             const target = document.getElementById(`tab-${tabName}`);
@@ -817,25 +1150,29 @@
 
             document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
                 const active = btn.dataset.tab === tabName;
-                btn.className = `nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm transition-all ${
+                btn.className = `nav-btn-desktop flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl font-bold text-xs lg:text-sm transition-all ${
                     active ? 'bg-goldYellow-400 text-slate-950 shadow' : 'text-slate-200 hover:bg-slate-800'
                 }`;
             });
 
             document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
                 const active = btn.dataset.tab === tabName;
-                btn.className = `nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] transition ${
+                btn.className = `nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] transition ${
                     active ? 'text-goldYellow-300 bg-cobalt-950 border border-goldYellow-400/40 font-extrabold' : 'text-slate-400 font-bold'
                 }`;
             });
 
-            if (tabName === 'resumo') {
+            if (tabName === 'agenda') {
+                populateClientSelect();
+                renderAppointments();
+            } else if (tabName === 'resumo') {
                 updateSummaryReport();
             }
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        // ==================== METRAGEM ====================
         function getAreaTotals() {
             let gross = 0;
             let deduction = 0;
@@ -1045,6 +1382,7 @@
             }
         }
 
+        // ==================== TINTAS ====================
         function renderPaintTypeCards() {
             const container = document.getElementById('paint-type-cards');
             container.innerHTML = PAINT_TYPES.map(pt => {
@@ -1189,6 +1527,7 @@
             `;
         }
 
+        // ==================== MASSAS ====================
         function selectMassaType(type) {
             state.massaType = type;
             saveState();
@@ -1290,6 +1629,303 @@
             }
         }
 
+        // ==================== CLIENTES ====================
+        function addClient() {
+            const name = (document.getElementById('cli-name').value || '').trim();
+            const phone = (document.getElementById('cli-phone').value || '').trim();
+            const address = (document.getElementById('cli-address').value || '').trim();
+            const notes = (document.getElementById('cli-notes').value || '').trim();
+
+            if (!name || !phone || !address) {
+                showToast('Preencha nome, telefone/WhatsApp e endereço do cliente.', 'warning');
+                return;
+            }
+
+            state.clients.unshift({
+                id: Date.now() + Math.random(),
+                name,
+                phone,
+                address,
+                notes
+            });
+
+            document.getElementById('cli-name').value = '';
+            document.getElementById('cli-phone').value = '';
+            document.getElementById('cli-address').value = '';
+            document.getElementById('cli-notes').value = '';
+
+            saveState();
+            renderClients();
+            populateClientSelect();
+            showToast(`Cliente "${name}" salvo!`, 'success');
+        }
+
+        function removeClient(id) {
+            state.clients = state.clients.filter(c => c.id !== id);
+            saveState();
+            renderClients();
+            populateClientSelect();
+            showToast('Cliente removido.', 'info');
+        }
+
+        function sendReportToClient(clientId) {
+            const client = state.clients.find(c => c.id === clientId);
+            if (!client) return;
+            const digits = cleanPhoneDigits(client.phone);
+            if (!digits) {
+                showToast('Telefone do cliente inválido para WhatsApp.', 'warning');
+                return;
+            }
+            const msg = encodeURIComponent(`Olá ${client.name},\n\n${buildSummaryText()}`);
+            window.open(`https://wa.me/${digits}?text=${msg}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function quickScheduleClient(clientId) {
+            switchTab('agenda');
+            setTimeout(() => {
+                const sel = document.getElementById('ag-client-select');
+                if (sel) {
+                    sel.value = String(clientId);
+                    onSelectClientForAppointment();
+                }
+            }, 80);
+        }
+
+        function renderClients() {
+            const search = (document.getElementById('cli-search')?.value || '').trim().toLowerCase();
+            const filtered = state.clients.filter(c =>
+                c.name.toLowerCase().includes(search) ||
+                c.phone.toLowerCase().includes(search) ||
+                c.address.toLowerCase().includes(search) ||
+                (c.notes || '').toLowerCase().includes(search)
+            );
+
+            document.getElementById('clients-count').textContent = filtered.length;
+            const listEl = document.getElementById('clients-list');
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-8 px-4 rounded-2xl bg-slate-950 border border-dashed border-slate-700 text-slate-400">
+                        <i class="fa-solid fa-address-card text-3xl mb-2 text-slate-600"></i>
+                        <p class="font-bold text-slate-300">Nenhum cliente encontrado.</p>
+                        <p class="text-xs mt-1">Cadastre acima com nome, telefone/WhatsApp e endereço da obra.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(c => {
+                const digits = cleanPhoneDigits(c.phone);
+                const waUrl = digits ? `https://wa.me/${digits}` : '#';
+                return `
+                    <div class="p-4 rounded-2xl bg-slate-950 border-2 border-slate-800 hover:border-sky-500/40 transition space-y-3">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <h4 class="text-lg font-black text-white">${c.name}</h4>
+                                <div class="text-sm font-extrabold text-goldYellow-300 mt-0.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-phone"></i> <span>${c.phone}</span>
+                                </div>
+                                <div class="text-sm font-semibold text-sky-300 mt-1 flex items-start gap-1.5">
+                                    <i class="fa-solid fa-location-dot mt-1 shrink-0"></i> <span>${c.address}</span>
+                                </div>
+                                ${c.notes ? `<div class="text-xs text-slate-400 mt-1.5"><i class="fa-solid fa-note-sticky mr-1"></i> ${c.notes}</div>` : ''}
+                            </div>
+                            <button onclick="removeClient(${c.id})" class="text-slate-400 hover:text-rose-400 p-2 rounded-xl transition" title="Excluir cliente">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80">
+                            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="bg-emeraldGreen-600 hover:bg-emeraldGreen-500 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition">
+                                <i class="fa-brands fa-whatsapp text-sm"></i> Chamar no WhatsApp
+                            </a>
+                            <button type="button" onclick="sendReportToClient(${c.id})" class="bg-cobalt-700 hover:bg-cobalt-600 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-paper-plane"></i> Enviar Ficha Técnica
+                            </button>
+                            <button type="button" onclick="quickScheduleClient(${c.id})" class="bg-creativePurple-700 hover:bg-creativePurple-600 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-calendar-plus"></i> Agendar Obra
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== AGENDA ====================
+        function populateClientSelect() {
+            const sel = document.getElementById('ag-client-select');
+            if (!sel) return;
+            const currentVal = sel.value;
+            sel.innerHTML = `<option value="">-- Selecionar cliente salvo (opcional) --</option>` +
+                state.clients.map(c => `<option value="${c.id}">${c.name} • ${c.phone}</option>`).join('');
+            if (currentVal) sel.value = currentVal;
+        }
+
+        function onSelectClientForAppointment() {
+            const sel = document.getElementById('ag-client-select');
+            const client = state.clients.find(c => String(c.id) === String(sel.value));
+            if (client) {
+                document.getElementById('ag-client-name').value = client.name;
+                document.getElementById('ag-phone').value = client.phone;
+                document.getElementById('ag-address').value = client.address;
+            }
+        }
+
+        function addAppointment() {
+            const clientName = (document.getElementById('ag-client-name').value || '').trim();
+            const date = document.getElementById('ag-date').value;
+            const time = document.getElementById('ag-time').value;
+            const service = document.getElementById('ag-service').value;
+            const phone = (document.getElementById('ag-phone').value || '').trim();
+            const address = (document.getElementById('ag-address').value || '').trim();
+            const notes = (document.getElementById('ag-notes').value || '').trim();
+
+            if (!clientName || !date || !time) {
+                showToast('Informe o nome do cliente/obra, a data e o horário.', 'warning');
+                return;
+            }
+
+            state.appointments.push({
+                id: Date.now() + Math.random(),
+                clientName,
+                date,
+                time,
+                service,
+                phone,
+                address,
+                notes,
+                status: 'pendente'
+            });
+
+            state.appointments.sort((a, b) => `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`));
+
+            document.getElementById('ag-client-name').value = '';
+            document.getElementById('ag-phone').value = '';
+            document.getElementById('ag-address').value = '';
+            document.getElementById('ag-notes').value = '';
+
+            saveState();
+            renderAppointments();
+            showToast('Serviço adicionado à agenda!', 'success');
+        }
+
+        function toggleAppointmentStatus(id) {
+            const item = state.appointments.find(a => a.id === id);
+            if (!item) return;
+            item.status = item.status === 'concluido' ? 'pendente' : 'concluido';
+            saveState();
+            renderAppointments();
+            showToast(item.status === 'concluido' ? 'Serviço marcado como concluído!' : 'Serviço reaberto na agenda.', 'info');
+        }
+
+        function removeAppointment(id) {
+            state.appointments = state.appointments.filter(a => a.id !== id);
+            saveState();
+            renderAppointments();
+            showToast('Agendamento removido.', 'info');
+        }
+
+        function confirmAppointmentWhatsApp(id) {
+            const item = state.appointments.find(a => a.id === id);
+            if (!item) return;
+            const dateParts = item.date.split('-');
+            const dateBR = dateParts.length === 3 ? `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}` : item.date;
+            const msgText = [
+                `Olá ${item.clientName}!`,
+                `Confirmando nosso agendamento:`,
+                `• Serviço: ${item.service}`,
+                `• Data: ${dateBR} às ${item.time}`,
+                item.address ? `• Local: ${item.address}` : ''
+            ].filter(Boolean).join('\n');
+
+            const digits = cleanPhoneDigits(item.phone);
+            const url = digits
+                ? `https://wa.me/${digits}?text=${encodeURIComponent(msgText)}`
+                : `https://wa.me/?text=${encodeURIComponent(msgText)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function setAgendaFilter(filter) {
+            state.agendaFilter = filter;
+            saveState();
+            document.querySelectorAll('.ag-filter-btn').forEach(btn => {
+                const active = btn.dataset.agfilter === filter;
+                btn.className = active
+                    ? 'ag-filter-btn text-xs font-extrabold px-3 py-1.5 rounded-xl bg-goldYellow-400 text-slate-950'
+                    : 'ag-filter-btn text-xs font-extrabold px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 border border-slate-700';
+            });
+            renderAppointments();
+        }
+
+        function renderAppointments() {
+            const filter = state.agendaFilter || 'all';
+            const list = state.appointments.filter(a => filter === 'all' ? true : a.status === filter);
+            document.getElementById('appointments-count').textContent = list.length;
+
+            const container = document.getElementById('appointments-list');
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 px-4 rounded-2xl bg-slate-950 border border-dashed border-slate-700 text-slate-400">
+                        <i class="fa-solid fa-calendar-xmark text-3xl mb-2 text-slate-600"></i>
+                        <p class="font-bold text-slate-300">Nenhum agendamento neste filtro.</p>
+                        <p class="text-xs mt-1">Crie um agendamento acima para organizar suas visitas e pinturas.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = list.map(a => {
+                const dateParts = a.date.split('-');
+                const dateBR = dateParts.length === 3 ? `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}` : a.date;
+                const isDone = a.status === 'concluido';
+
+                return `
+                    <div class="p-4 rounded-2xl border-2 transition space-y-3 ${
+                        isDone ? 'bg-emerald-950/35 border-emeraldGreen-500/40 opacity-85' : 'bg-slate-950 border-slate-800 hover:border-purple-500/40'
+                    }">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="bg-goldYellow-400 text-slate-950 text-xs font-black px-2.5 py-1 rounded-lg">
+                                        <i class="fa-regular fa-calendar mr-1"></i> ${dateBR} • ${a.time}
+                                    </span>
+                                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg ${
+                                        isDone
+                                            ? 'bg-emerald-900 text-emeraldGreen-300 border border-emeraldGreen-500/40'
+                                            : 'bg-purple-950 text-purple-300 border border-purple-500/40'
+                                    }">
+                                        ${isDone ? '✓ Concluído' : '● Agendado'}
+                                    </span>
+                                </div>
+                                <h4 class="text-lg font-black text-white pt-1">${a.clientName} — <span class="text-sky-300">${a.service}</span></h4>
+                                ${a.phone ? `<div class="text-xs font-bold text-goldYellow-300"><i class="fa-solid fa-phone mr-1"></i> ${a.phone}</div>` : ''}
+                                ${a.address ? `<div class="text-xs font-semibold text-slate-300"><i class="fa-solid fa-location-dot mr-1 text-orange-400"></i> ${a.address}</div>` : ''}
+                                ${a.notes ? `<div class="text-xs text-slate-400"><i class="fa-solid fa-circle-info mr-1"></i> ${a.notes}</div>` : ''}
+                            </div>
+                            <button onclick="removeAppointment(${a.id})" class="text-slate-400 hover:text-rose-400 p-2 rounded-xl transition" title="Excluir agendamento">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80">
+                            <button type="button" onclick="toggleAppointmentStatus(${a.id})" class="text-xs font-extrabold px-3.5 py-2 rounded-xl transition ${
+                                isDone
+                                    ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600'
+                                    : 'bg-emeraldGreen-600 hover:bg-emeraldGreen-500 text-white'
+                            }">
+                                <i class="fa-solid ${isDone ? 'fa-rotate-left' : 'fa-check'} mr-1"></i>
+                                ${isDone ? 'Reabrir Serviço' : 'Marcar Concluído'}
+                            </button>
+                            <button type="button" onclick="confirmAppointmentWhatsApp(${a.id})" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition">
+                                <i class="fa-brands fa-whatsapp text-sm"></i> Confirmar no WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== RESUMO TÉCNICO ====================
         function buildSummaryText() {
             const { gross, deduction, net } = getAreaTotals();
             const paintArea = parseFloat(document.getElementById('paint-area-input').value) || net;
@@ -1348,20 +1984,20 @@
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(text)
                     .then(() => showToast('Ficha técnica copiada!', 'success'))
-                    .catch(() => fallbackCopy(text));
+                    .catch(() => fallbackCopy(text, 'Ficha técnica copiada!'));
             } else {
-                fallbackCopy(text);
+                fallbackCopy(text, 'Ficha técnica copiada!');
             }
         }
 
-        function fallbackCopy(text) {
+        function fallbackCopy(text, toastMsg) {
             const ta = document.createElement('textarea');
             ta.value = text;
             document.body.appendChild(ta);
             ta.select();
             document.execCommand('copy');
             document.body.removeChild(ta);
-            showToast('Ficha técnica copiada!', 'success');
+            showToast(toastMsg || 'Copiado!', 'success');
         }
 
         function shareWhatsApp() {
@@ -1370,12 +2006,21 @@
         }
 
         function initApp() {
+            setupDynamicManifest();
             loadState();
+
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('ag-date');
+            if (dateInput && !dateInput.value) dateInput.value = today;
+
             renderMeasurements();
             renderPaintTypeCards();
             setCoats(state.paintCoats);
             selectMassaType(state.massaType);
             setMassaCoats(state.massaCoats);
+            renderClients();
+            populateClientSelect();
+            setAgendaFilter(state.agendaFilter || 'all');
 
             const { net } = getAreaTotals();
             document.getElementById('paint-area-input').value = net > 0 ? net.toFixed(2) : '0';
