@@ -6,7 +6,7 @@
     <title>PintorPro • Medidas, Rendimentos e Diluição</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans para máxima legibilidade -->
+    <!-- Google Fonts: Inter para máxima legibilidade -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -27,6 +27,8 @@
                             600: '#1d4ed8',
                             700: '#1e40af',
                             800: '#1e3a8a',
+                            900: '#172554',
+                            950: '#0f172a',
                         },
                         vibrantOrange: {
                             50: '#fff7ed',
@@ -35,12 +37,14 @@
                         },
                         goldYellow: {
                             50: '#fefce8',
+                            300: '#fde047',
                             400: '#facc15',
                             500: '#eab308',
                             600: '#ca8a04',
                         },
                         emeraldGreen: {
                             50: '#ecfdf5',
+                            400: '#34d399',
                             500: '#10b981',
                             600: '#059669',
                             700: '#047857',
@@ -57,21 +61,16 @@
         }
     </script>
     <style>
-        /* Ajustes personalizados para toque em dispositivos móveis e scrollbar limpa */
         body {
             -webkit-tap-highlight-color: transparent;
-            background-color: #f4f6fb;
+            background-color: #090d16;
+            color: #f8fafc;
         }
         input[type="number"]::-webkit-inner-spin-button,
         input[type="number"]::-webkit-outer-spin-button {
             opacity: 1;
             height: 36px;
         }
-        .tab-active {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
-        }
-        /* Animação suave para troca de abas */
         .fade-in {
             animation: fadeIn 0.25s ease-out forwards;
         }
@@ -81,16 +80,16 @@
         }
     </style>
 </head>
-<body class="text-slate-900 font-sans antialiased pb-28 md:pb-12">
+<body class="text-slate-100 font-sans antialiased pb-28 md:pb-12 bg-slate-950">
 
-    <!-- Notificação Toast Customizada (Substitui alert()) -->
+    <!-- Notificação Toast Customizada -->
     <div id="toast-container" class="fixed top-4 right-4 left-4 md:left-auto md:w-96 z-50 pointer-events-none flex flex-col gap-2"></div>
 
     <!-- Cabeçalho Vibrante -->
-    <header class="bg-gradient-to-r from-cobalt-700 via-cobalt-600 to-creativePurple-700 text-white shadow-lg sticky top-0 z-30">
+    <header class="bg-gradient-to-r from-cobalt-800 via-cobalt-700 to-creativePurple-700 text-white shadow-xl sticky top-0 z-30 border-b border-white/15">
         <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <div class="bg-goldYellow-400 text-slate-900 w-11 h-11 rounded-2xl flex items-center justify-center shadow-md transform -rotate-3">
+                <div class="bg-goldYellow-400 text-slate-950 w-11 h-11 rounded-2xl flex items-center justify-center shadow-md transform -rotate-3">
                     <i class="fa-solid fa-paint-roller text-2xl"></i>
                 </div>
                 <div>
@@ -104,28 +103,28 @@
             </div>
 
             <!-- Indicador Rápido de Metragem Total Ativa -->
-            <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl px-3.5 py-1.5 text-right">
+            <div class="bg-slate-950/60 backdrop-blur-sm border border-goldYellow-400/50 rounded-2xl px-3.5 py-1.5 text-right">
                 <span class="block text-[11px] uppercase tracking-wider text-goldYellow-300 font-bold">Área Ativa</span>
-                <span id="header-total-area" class="text-lg md:text-xl font-black text-white">0,00 m²</span>
+                <span id="header-total-area" class="text-lg md:text-xl font-black text-goldYellow-300">0,00 m²</span>
             </div>
         </div>
 
         <!-- Navegação Desktop (Topo) -->
-        <nav class="hidden md:block bg-cobalt-800/60 border-t border-white/10">
+        <nav class="hidden md:block bg-slate-950/70 border-t border-white/10">
             <div class="max-w-5xl mx-auto px-4 py-2 grid grid-cols-5 gap-2">
-                <button onclick="switchTab('area')" data-tab="area" class="nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm transition-all bg-white text-cobalt-700 shadow">
+                <button onclick="switchTab('area')" data-tab="area" class="nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm transition-all bg-goldYellow-400 text-slate-950 shadow">
                     <i class="fa-solid fa-ruler-combined text-base"></i> 1. Medidas (m²)
                 </button>
-                <button onclick="switchTab('tinta')" data-tab="tinta" class="nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm transition-all text-white hover:bg-white/15">
+                <button onclick="switchTab('tinta')" data-tab="tinta" class="nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm transition-all text-slate-200 hover:bg-slate-800">
                     <i class="fa-solid fa-fill-drip text-base"></i> 2. Tinta & Diluição
                 </button>
-                <button onclick="switchTab('massa')" data-tab="massa" class="nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm transition-all text-white hover:bg-white/15">
+                <button onclick="switchTab('massa')" data-tab="massa" class="nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm transition-all text-slate-200 hover:bg-slate-800">
                     <i class="fa-solid fa-trowel text-base"></i> 3. Massa Corrida
                 </button>
-                <button onclick="switchTab('guia')" data-tab="guia" class="nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm transition-all text-white hover:bg-white/15">
+                <button onclick="switchTab('guia')" data-tab="guia" class="nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm transition-all text-slate-200 hover:bg-slate-800">
                     <i class="fa-solid fa-book-open text-base"></i> 4. Guia Técnico
                 </button>
-                <button onclick="switchTab('resumo')" data-tab="resumo" class="nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm transition-all text-white hover:bg-white/15">
+                <button onclick="switchTab('resumo')" data-tab="resumo" class="nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm transition-all text-slate-200 hover:bg-slate-800">
                     <i class="fa-solid fa-share-nodes text-base"></i> 5. Lista Final
                 </button>
             </div>
@@ -135,15 +134,12 @@
     <!-- Conteúdo Principal -->
     <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
 
-        <!-- ========================================================= -->
-        <!-- ABA 1: CALCULADORA DE ÁREA (m²) E DESCONTOS                -->
-        <!-- ========================================================= -->
+        <!-- ABA 1: CALCULADORA DE ÁREA (m²) E DESCONTOS -->
         <section id="tab-area" class="tab-content fade-in space-y-5">
-            <!-- Card de Resumo da Metragem -->
-            <div class="bg-gradient-to-br from-cobalt-600 to-cobalt-800 text-white rounded-3xl p-5 md:p-6 shadow-xl border-b-4 border-goldYellow-400">
+            <div class="bg-gradient-to-br from-cobalt-700 via-cobalt-800 to-slate-900 text-white rounded-3xl p-5 md:p-6 shadow-xl border-2 border-cobalt-500/40 border-b-4 border-b-goldYellow-400">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
-                        <span class="inline-block bg-goldYellow-400 text-slate-900 text-xs font-black uppercase px-3 py-1 rounded-full mb-2">
+                        <span class="inline-block bg-goldYellow-400 text-slate-950 text-xs font-black uppercase px-3 py-1 rounded-full mb-2">
                             Passo 1 • Levantamento de Metragem
                         </span>
                         <h2 class="text-2xl md:text-3xl font-black">Área Líquida Total</h2>
@@ -151,25 +147,24 @@
                             Soma das paredes e tetos já descontando portas e janelas.
                         </p>
                     </div>
-                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 text-center md:min-w-[210px]">
+                    <div class="bg-slate-950/70 backdrop-blur-md rounded-2xl p-4 border border-goldYellow-400/40 text-center md:min-w-[210px]">
                         <div class="text-xs font-bold uppercase text-goldYellow-300">Total a Pintar / Emassar</div>
-                        <div id="area-liquida-display" class="text-4xl md:text-5xl font-black tracking-tight my-1">0,00 m²</div>
-                        <div class="text-xs text-cobalt-100 flex justify-center gap-3">
-                            <span>Bruta: <strong id="area-bruta-display">0,00 m²</strong></span>
+                        <div id="area-liquida-display" class="text-4xl md:text-5xl font-black tracking-tight my-1 text-goldYellow-300">0,00 m²</div>
+                        <div class="text-xs text-slate-300 flex justify-center gap-3">
+                            <span>Bruta: <strong id="area-bruta-display" class="text-white">0,00 m²</strong></span>
                             <span>•</span>
-                            <span>Vãos: <strong id="area-desconto-display">0,00 m²</strong></span>
+                            <span>Vãos: <strong id="area-desconto-display" class="text-orange-400">0,00 m²</strong></span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Botões de Ação Rápida para enviar metragem -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5 pt-4 border-t border-white/15">
                     <button onclick="sendAreaTo('tinta')" class="bg-vibrantOrange-500 hover:bg-vibrantOrange-600 active:scale-[0.99] text-white font-extrabold py-3.5 px-4 rounded-2xl shadow-lg flex items-center justify-center gap-2.5 text-base transition">
                         <i class="fa-solid fa-fill-drip text-lg"></i>
                         Calcular Tinta para esta Área
                         <i class="fa-solid fa-arrow-right"></i>
                     </button>
-                    <button onclick="sendAreaTo('massa')" class="bg-emeraldGreen-500 hover:bg-emeraldGreen-600 active:scale-[0.99] text-white font-extrabold py-3.5 px-4 rounded-2xl shadow-lg flex items-center justify-center gap-2.5 text-base transition">
+                    <button onclick="sendAreaTo('massa')" class="bg-emeraldGreen-600 hover:bg-emeraldGreen-700 active:scale-[0.99] text-white font-extrabold py-3.5 px-4 rounded-2xl shadow-lg flex items-center justify-center gap-2.5 text-base transition">
                         <i class="fa-solid fa-trowel text-lg"></i>
                         Calcular Massa para esta Área
                         <i class="fa-solid fa-arrow-right"></i>
@@ -178,9 +173,9 @@
             </div>
 
             <!-- Formulário para Adicionar Superfície -->
-            <div class="bg-white rounded-3xl p-5 md:p-6 shadow-md border-2 border-cobalt-100">
-                <h3 class="text-lg md:text-xl font-black text-cobalt-800 flex items-center gap-2 mb-4">
-                    <span class="bg-cobalt-100 text-cobalt-700 w-8 h-8 rounded-xl flex items-center justify-center">
+            <div class="bg-slate-900 rounded-3xl p-5 md:p-6 shadow-lg border-2 border-cobalt-500/30">
+                <h3 class="text-lg md:text-xl font-black text-sky-300 flex items-center gap-2 mb-4">
+                    <span class="bg-cobalt-900 text-sky-300 border border-cobalt-500/40 w-8 h-8 rounded-xl flex items-center justify-center">
                         <i class="fa-solid fa-plus"></i>
                     </span>
                     Adicionar Parede ou Teto
@@ -188,139 +183,130 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                        <label class="block text-sm font-bold text-slate-700 mb-1.5">Identificação</label>
-                        <input type="text" id="surf-name" placeholder="Ex: Parede Sala, Teto Quarto..." class="w-full text-base font-semibold bg-slate-50 border-2 border-slate-200 focus:border-cobalt-500 focus:bg-white rounded-2xl px-4 py-3 outline-none transition">
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">Identificação</label>
+                        <input type="text" id="surf-name" placeholder="Ex: Parede Sala, Teto Quarto..." class="w-full text-base font-semibold bg-slate-950 text-white placeholder-slate-500 border-2 border-slate-700 focus:border-sky-400 rounded-2xl px-4 py-3 outline-none transition">
                     </div>
                     <div>
-                        <label class="block text-sm font-bold text-slate-700 mb-1.5">Largura / Compr. (metros)</label>
-                        <input type="number" id="surf-width" step="0.01" min="0" placeholder="Ex: 4.50" class="w-full text-lg font-extrabold bg-slate-50 border-2 border-slate-200 focus:border-cobalt-500 focus:bg-white rounded-2xl px-4 py-3 outline-none transition">
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">Largura / Compr. (metros)</label>
+                        <input type="number" id="surf-width" step="0.01" min="0" placeholder="Ex: 4.50" class="w-full text-lg font-extrabold bg-slate-950 text-goldYellow-300 placeholder-slate-500 border-2 border-slate-700 focus:border-sky-400 rounded-2xl px-4 py-3 outline-none transition">
                     </div>
                     <div>
-                        <label class="block text-sm font-bold text-slate-700 mb-1.5">Altura / Larg. Teto (metros)</label>
-                        <input type="number" id="surf-height" step="0.01" min="0" placeholder="Ex: 2.80" class="w-full text-lg font-extrabold bg-slate-50 border-2 border-slate-200 focus:border-cobalt-500 focus:bg-white rounded-2xl px-4 py-3 outline-none transition">
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">Altura / Larg. Teto (metros)</label>
+                        <input type="number" id="surf-height" step="0.01" min="0" placeholder="Ex: 2.80" class="w-full text-lg font-extrabold bg-slate-950 text-goldYellow-300 placeholder-slate-500 border-2 border-slate-700 focus:border-sky-400 rounded-2xl px-4 py-3 outline-none transition">
                     </div>
                 </div>
 
-                <!-- Atalhos de Altura Padrão (Pé-direito) -->
                 <div class="mt-3 flex flex-wrap items-center gap-2">
-                    <span class="text-xs font-bold text-slate-500 uppercase">Pé-direito rápido:</span>
-                    <button type="button" onclick="setQuickHeight(2.60)" class="text-xs font-bold bg-cobalt-50 hover:bg-cobalt-100 text-cobalt-700 px-3 py-1.5 rounded-xl border border-cobalt-200 transition">2,60m</button>
-                    <button type="button" onclick="setQuickHeight(2.80)" class="text-xs font-bold bg-cobalt-50 hover:bg-cobalt-100 text-cobalt-700 px-3 py-1.5 rounded-xl border border-cobalt-200 transition">2,80m</button>
-                    <button type="button" onclick="setQuickHeight(3.00)" class="text-xs font-bold bg-cobalt-50 hover:bg-cobalt-100 text-cobalt-700 px-3 py-1.5 rounded-xl border border-cobalt-200 transition">3,00m</button>
-                    <button type="button" onclick="addFullRoomModal()" class="ml-auto text-xs font-extrabold bg-creativePurple-50 hover:bg-creativePurple-100 text-creativePurple-700 px-3.5 py-2 rounded-xl border border-creativePurple-200 transition flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-slate-400 uppercase">Pé-direito rápido:</span>
+                    <button type="button" onclick="setQuickHeight(2.60)" class="text-xs font-bold bg-cobalt-950 hover:bg-cobalt-900 text-sky-300 px-3 py-1.5 rounded-xl border border-cobalt-500/40 transition">2,60m</button>
+                    <button type="button" onclick="setQuickHeight(2.80)" class="text-xs font-bold bg-cobalt-950 hover:bg-cobalt-900 text-sky-300 px-3 py-1.5 rounded-xl border border-cobalt-500/40 transition">2,80m</button>
+                    <button type="button" onclick="setQuickHeight(3.00)" class="text-xs font-bold bg-cobalt-950 hover:bg-cobalt-900 text-sky-300 px-3 py-1.5 rounded-xl border border-cobalt-500/40 transition">3,00m</button>
+                    <button type="button" onclick="addFullRoomModal()" class="ml-auto text-xs font-extrabold bg-purple-950 hover:bg-purple-900 text-purple-200 px-3.5 py-2 rounded-xl border border-purple-500/40 transition flex items-center gap-1.5">
                         <i class="fa-solid fa-cube"></i> Cômodo Completo (4 Paredes + Teto)
                     </button>
                 </div>
 
-                <!-- Caixa de Cômodo Completo Expansível -->
-                <div id="full-room-box" class="hidden mt-4 p-4 bg-creativePurple-50 border-2 border-creativePurple-200 rounded-2xl space-y-3">
+                <div id="full-room-box" class="hidden mt-4 p-4 bg-purple-950/80 border-2 border-purple-500/50 rounded-2xl space-y-3">
                     <div class="flex items-center justify-between">
-                        <h4 class="font-extrabold text-creativePurple-800 text-sm md:text-base">
+                        <h4 class="font-extrabold text-purple-200 text-sm md:text-base">
                             <i class="fa-solid fa-house-chimney mr-1"></i> Lançar Cômodo Inteiro de Uma Vez
                         </h4>
-                        <button type="button" onclick="addFullRoomModal()" class="text-slate-500 hover:text-slate-800 text-sm font-bold">Fechar ✕</button>
+                        <button type="button" onclick="addFullRoomModal()" class="text-purple-300 hover:text-white text-sm font-bold">Fechar ✕</button>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                         <div>
-                            <label class="block text-xs font-bold text-creativePurple-900 mb-1">Nome do Cômodo</label>
-                            <input type="text" id="room-name" placeholder="Ex: Quarto Casal" class="w-full text-sm font-bold bg-white border border-creativePurple-300 rounded-xl px-3 py-2.5">
+                            <label class="block text-xs font-bold text-purple-200 mb-1">Nome do Cômodo</label>
+                            <input type="text" id="room-name" placeholder="Ex: Quarto Casal" class="w-full text-sm font-bold bg-slate-950 text-white border border-purple-500/50 rounded-xl px-3 py-2.5">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-creativePurple-900 mb-1">Comprimento (m)</label>
-                            <input type="number" id="room-len" step="0.01" placeholder="Ex: 4.00" class="w-full text-base font-extrabold bg-white border border-creativePurple-300 rounded-xl px-3 py-2">
+                            <label class="block text-xs font-bold text-purple-200 mb-1">Comprimento (m)</label>
+                            <input type="number" id="room-len" step="0.01" placeholder="Ex: 4.00" class="w-full text-base font-extrabold bg-slate-950 text-goldYellow-300 border border-purple-500/50 rounded-xl px-3 py-2">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-creativePurple-900 mb-1">Largura (m)</label>
-                            <input type="number" id="room-wid" step="0.01" placeholder="Ex: 3.50" class="w-full text-base font-extrabold bg-white border border-creativePurple-300 rounded-xl px-3 py-2">
+                            <label class="block text-xs font-bold text-purple-200 mb-1">Largura (m)</label>
+                            <input type="number" id="room-wid" step="0.01" placeholder="Ex: 3.50" class="w-full text-base font-extrabold bg-slate-950 text-goldYellow-300 border border-purple-500/50 rounded-xl px-3 py-2">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-creativePurple-900 mb-1">Altura / Pé-direito (m)</label>
-                            <input type="number" id="room-hei" step="0.01" value="2.80" class="w-full text-base font-extrabold bg-white border border-creativePurple-300 rounded-xl px-3 py-2">
+                            <label class="block text-xs font-bold text-purple-200 mb-1">Altura / Pé-direito (m)</label>
+                            <input type="number" id="room-hei" step="0.01" value="2.80" class="w-full text-base font-extrabold bg-slate-950 text-goldYellow-300 border border-purple-500/50 rounded-xl px-3 py-2">
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                        <label class="inline-flex items-center gap-2 cursor-pointer font-bold text-sm text-creativePurple-900">
-                            <input type="checkbox" id="room-include-ceiling" checked class="w-5 h-5 accent-creativePurple-600 rounded">
+                        <label class="inline-flex items-center gap-2 cursor-pointer font-bold text-sm text-purple-100">
+                            <input type="checkbox" id="room-include-ceiling" checked class="w-5 h-5 accent-creativePurple-500 rounded">
                             Incluir também o Teto do cômodo
                         </label>
-                        <button type="button" onclick="addFullRoom()" class="bg-creativePurple-600 hover:bg-creativePurple-700 text-white font-extrabold px-5 py-2.5 rounded-xl shadow text-sm">
+                        <button type="button" onclick="addFullRoom()" class="bg-creativePurple-600 hover:bg-creativePurple-500 text-white font-extrabold px-5 py-2.5 rounded-xl shadow text-sm">
                             Lançar Paredes e Teto
                         </button>
                     </div>
                 </div>
 
-                <button type="button" onclick="addSurface()" class="mt-4 w-full bg-cobalt-600 hover:bg-cobalt-700 active:scale-[0.99] text-white font-extrabold text-base md:text-lg py-3.5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+                <button type="button" onclick="addSurface()" class="mt-4 w-full bg-cobalt-600 hover:bg-cobalt-500 active:scale-[0.99] text-white font-extrabold text-base md:text-lg py-3.5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-plus-circle"></i> Adicionar Superfície à Lista
                 </button>
             </div>
 
             <!-- Descontar Portas e Janelas -->
-            <div class="bg-white rounded-3xl p-5 md:p-6 shadow-md border-2 border-vibrantOrange-100">
-                <h3 class="text-lg md:text-xl font-black text-vibrantOrange-600 flex items-center gap-2 mb-3">
-                    <span class="bg-vibrantOrange-50 text-vibrantOrange-600 w-8 h-8 rounded-xl flex items-center justify-center">
+            <div class="bg-slate-900 rounded-3xl p-5 md:p-6 shadow-lg border-2 border-vibrantOrange-500/30">
+                <h3 class="text-lg md:text-xl font-black text-orange-400 flex items-center gap-2 mb-3">
+                    <span class="bg-orange-950 text-orange-400 border border-orange-500/40 w-8 h-8 rounded-xl flex items-center justify-center">
                         <i class="fa-solid fa-door-open"></i>
                     </span>
                     Descontar Portas e Janelas (Vãos)
                 </h3>
-                <p class="text-sm text-slate-600 mb-4">
+                <p class="text-sm text-slate-300 mb-4">
                     Toque nos botões padrões abaixo para descontar rapidamente ou informe uma medida personalizada:
                 </p>
 
-                <!-- Botões Padrões de Um Toque -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
-                    <button type="button" onclick="addDeduction('Porta Padrão (0,80x2,10)', 0.80, 2.10)" class="p-3 bg-vibrantOrange-50 hover:bg-vibrantOrange-100 border-2 border-vibrantOrange-200 rounded-2xl text-left transition active:scale-95">
-                        <div class="font-extrabold text-vibrantOrange-700 text-sm">+ Porta Padrão</div>
-                        <div class="text-xs font-bold text-slate-600">0,80m × 2,10m (1,68m²)</div>
+                    <button type="button" onclick="addDeduction('Porta Padrão (0,80x2,10)', 0.80, 2.10)" class="p-3 bg-orange-950/70 hover:bg-orange-900/70 border-2 border-orange-500/40 rounded-2xl text-left transition active:scale-95">
+                        <div class="font-extrabold text-orange-300 text-sm">+ Porta Padrão</div>
+                        <div class="text-xs font-bold text-slate-300">0,80m × 2,10m (1,68m²)</div>
                     </button>
-                    <button type="button" onclick="addDeduction('Porta Balcão/Sala (1,60x2,10)', 1.60, 2.10)" class="p-3 bg-vibrantOrange-50 hover:bg-vibrantOrange-100 border-2 border-vibrantOrange-200 rounded-2xl text-left transition active:scale-95">
-                        <div class="font-extrabold text-vibrantOrange-700 text-sm">+ Porta Dupla</div>
-                        <div class="text-xs font-bold text-slate-600">1,60m × 2,10m (3,36m²)</div>
+                    <button type="button" onclick="addDeduction('Porta Balcão/Sala (1,60x2,10)', 1.60, 2.10)" class="p-3 bg-orange-950/70 hover:bg-orange-900/70 border-2 border-orange-500/40 rounded-2xl text-left transition active:scale-95">
+                        <div class="font-extrabold text-orange-300 text-sm">+ Porta Dupla</div>
+                        <div class="text-xs font-bold text-slate-300">1,60m × 2,10m (3,36m²)</div>
                     </button>
-                    <button type="button" onclick="addDeduction('Janela Padrão (1,20x1,00)', 1.20, 1.00)" class="p-3 bg-goldYellow-50 hover:bg-yellow-100 border-2 border-goldYellow-400 rounded-2xl text-left transition active:scale-95">
-                        <div class="font-extrabold text-goldYellow-600 text-sm">+ Janela Padrão</div>
-                        <div class="text-xs font-bold text-slate-600">1,20m × 1,00m (1,20m²)</div>
+                    <button type="button" onclick="addDeduction('Janela Padrão (1,20x1,00)', 1.20, 1.00)" class="p-3 bg-amber-950/70 hover:bg-amber-900/70 border-2 border-goldYellow-400/50 rounded-2xl text-left transition active:scale-95">
+                        <div class="font-extrabold text-goldYellow-300 text-sm">+ Janela Padrão</div>
+                        <div class="text-xs font-bold text-slate-300">1,20m × 1,00m (1,20m²)</div>
                     </button>
-                    <button type="button" onclick="addDeduction('Janela Grande (1,50x1,20)', 1.50, 1.20)" class="p-3 bg-goldYellow-50 hover:bg-yellow-100 border-2 border-goldYellow-400 rounded-2xl text-left transition active:scale-95">
-                        <div class="font-extrabold text-goldYellow-600 text-sm">+ Janela Grande</div>
-                        <div class="text-xs font-bold text-slate-600">1,50m × 1,20m (1,80m²)</div>
+                    <button type="button" onclick="addDeduction('Janela Grande (1,50x1,20)', 1.50, 1.20)" class="p-3 bg-amber-950/70 hover:bg-amber-900/70 border-2 border-goldYellow-400/50 rounded-2xl text-left transition active:scale-95">
+                        <div class="font-extrabold text-goldYellow-300 text-sm">+ Janela Grande</div>
+                        <div class="text-xs font-bold text-slate-300">1,50m × 1,20m (1,80m²)</div>
                     </button>
                 </div>
 
-                <!-- Desconto Personalizado -->
-                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-100">
-                    <input type="text" id="ded-name" placeholder="Ex: Basculante Banheiro" class="text-sm font-semibold bg-slate-50 border-2 border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-vibrantOrange-500">
-                    <input type="number" id="ded-width" step="0.01" placeholder="Largura (m)" class="text-base font-bold bg-slate-50 border-2 border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-vibrantOrange-500">
-                    <input type="number" id="ded-height" step="0.01" placeholder="Altura (m)" class="text-base font-bold bg-slate-50 border-2 border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-vibrantOrange-500">
-                    <button type="button" onclick="addCustomDeduction()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl py-2.5 px-4 text-sm transition">
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-800">
+                    <input type="text" id="ded-name" placeholder="Ex: Basculante Banheiro" class="text-sm font-semibold bg-slate-950 text-white placeholder-slate-500 border-2 border-slate-700 rounded-xl px-3.5 py-2.5 outline-none focus:border-vibrantOrange-500">
+                    <input type="number" id="ded-width" step="0.01" placeholder="Largura (m)" class="text-base font-bold bg-slate-950 text-goldYellow-300 placeholder-slate-500 border-2 border-slate-700 rounded-xl px-3.5 py-2.5 outline-none focus:border-vibrantOrange-500">
+                    <input type="number" id="ded-height" step="0.01" placeholder="Altura (m)" class="text-base font-bold bg-slate-950 text-goldYellow-300 placeholder-slate-500 border-2 border-slate-700 rounded-xl px-3.5 py-2.5 outline-none focus:border-vibrantOrange-500">
+                    <button type="button" onclick="addCustomDeduction()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl py-2.5 px-4 text-sm border border-slate-600 transition">
                         Descontar Vão
                     </button>
                 </div>
             </div>
 
             <!-- Lista de Superfícies e Descontos Lançados -->
-            <div class="bg-white rounded-3xl p-5 md:p-6 shadow-md border border-slate-200">
+            <div class="bg-slate-900 rounded-3xl p-5 md:p-6 shadow-lg border border-slate-800">
                 <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-lg font-black text-slate-800">
-                        <i class="fa-solid fa-list-check text-cobalt-600 mr-1.5"></i> Itens Lançados
+                    <h3 class="text-lg font-black text-white">
+                        <i class="fa-solid fa-list-check text-sky-400 mr-1.5"></i> Itens Lançados
                     </h3>
-                    <button onclick="clearAllMeasurements()" class="text-xs font-bold text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-xl border border-red-200 transition">
+                    <button onclick="clearAllMeasurements()" class="text-xs font-bold text-rose-300 hover:bg-rose-950 px-3 py-1.5 rounded-xl border border-rose-500/40 transition">
                         <i class="fa-solid fa-trash-can mr-1"></i> Limpar Tudo
                     </button>
                 </div>
 
-                <div id="measurements-list" class="space-y-2.5">
-                    <!-- Preenchido via JS -->
-                </div>
+                <div id="measurements-list" class="space-y-2.5"></div>
             </div>
         </section>
 
-        <!-- ========================================================= -->
-        <!-- ABA 2: CALCULADORA DE RENDIMENTO DE TINTAS & DILUIÇÃO     -->
-        <!-- ========================================================= -->
+        <!-- ABA 2: CALCULADORA DE RENDIMENTO DE TINTAS & DILUIÇÃO -->
         <section id="tab-tinta" class="tab-content hidden fade-in space-y-5">
-            <!-- Cabeçalho da Seção -->
-            <div class="bg-gradient-to-r from-vibrantOrange-500 to-vibrantOrange-600 text-white rounded-3xl p-5 md:p-6 shadow-lg">
-                <span class="inline-block bg-white text-vibrantOrange-600 text-xs font-black uppercase px-3 py-1 rounded-full mb-2">
+            <div class="bg-gradient-to-r from-vibrantOrange-600 to-amber-700 text-white rounded-3xl p-5 md:p-6 shadow-lg border border-orange-400/30">
+                <span class="inline-block bg-slate-950 text-goldYellow-300 text-xs font-black uppercase px-3 py-1 rounded-full mb-2">
                     Passo 2 • Cálculo Técnico de Tinta
                 </span>
                 <h2 class="text-2xl md:text-3xl font-black">Rendimento & Diluição Exata</h2>
@@ -329,54 +315,48 @@
                 </p>
             </div>
 
-            <!-- Parâmetros de Cálculo -->
-            <div class="bg-white rounded-3xl p-5 md:p-6 shadow-md border-2 border-vibrantOrange-100 space-y-5">
-                <!-- Metragem -->
-                <div class="bg-cobalt-50 p-4 rounded-2xl border-2 border-cobalt-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="bg-slate-900 rounded-3xl p-5 md:p-6 shadow-lg border-2 border-vibrantOrange-500/30 space-y-5">
+                <div class="bg-cobalt-950 p-4 rounded-2xl border-2 border-cobalt-500/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <label for="paint-area-input" class="block text-sm font-black text-cobalt-900">
+                        <label for="paint-area-input" class="block text-sm font-black text-sky-300">
                             Área Total a Pintar (m²)
                         </label>
-                        <span class="text-xs text-cobalt-700 font-medium">Puxada da Aba 1 ou digite manualmente</span>
+                        <span class="text-xs text-slate-300 font-medium">Puxada da Aba 1 ou digite manualmente</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <input type="number" id="paint-area-input" step="0.1" min="0" value="0" oninput="calculatePaint()" class="w-36 text-2xl font-black text-cobalt-800 bg-white border-2 border-cobalt-400 rounded-2xl px-4 py-2.5 text-right outline-none focus:ring-4 focus:ring-cobalt-200">
-                        <span class="text-lg font-black text-cobalt-800">m²</span>
+                        <input type="number" id="paint-area-input" step="0.1" min="0" value="0" oninput="calculatePaint()" class="w-36 text-2xl font-black text-goldYellow-300 bg-slate-900 border-2 border-sky-400 rounded-2xl px-4 py-2.5 text-right outline-none focus:ring-4 focus:ring-sky-500/30">
+                        <span class="text-lg font-black text-sky-300">m²</span>
                     </div>
                 </div>
 
-                <!-- Seleção do Tipo de Tinta / Fundo -->
                 <div>
-                    <label class="block text-base font-black text-slate-800 mb-2.5">
+                    <label class="block text-base font-black text-white mb-2.5">
                         1. Escolha o Tipo de Tinta ou Fundo Preparador:
                     </label>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="paint-type-cards">
-                        <!-- Gerado dinamicamente pelo JS para interatividade rica -->
-                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="paint-type-cards"></div>
                 </div>
 
-                <!-- Número de Demãos e Condição da Superfície -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
                     <div>
-                        <label class="block text-base font-black text-slate-800 mb-2">
+                        <label class="block text-base font-black text-white mb-2">
                             2. Quantidade de Demãos:
                         </label>
                         <div class="grid grid-cols-4 gap-2">
-                            <button type="button" onclick="setCoats(1)" data-coats="1" class="coat-btn py-3 rounded-2xl font-black text-lg border-2 border-slate-200 bg-slate-50 text-slate-700 transition">1x</button>
+                            <button type="button" onclick="setCoats(1)" data-coats="1" class="coat-btn py-3 rounded-2xl font-black text-lg border-2 border-slate-700 bg-slate-950 text-slate-200 transition">1x</button>
                             <button type="button" onclick="setCoats(2)" data-coats="2" class="coat-btn py-3 rounded-2xl font-black text-lg border-2 border-vibrantOrange-500 bg-vibrantOrange-500 text-white shadow transition">2x</button>
-                            <button type="button" onclick="setCoats(3)" data-coats="3" class="coat-btn py-3 rounded-2xl font-black text-lg border-2 border-slate-200 bg-slate-50 text-slate-700 transition">3x</button>
-                            <button type="button" onclick="setCoats(4)" data-coats="4" class="coat-btn py-3 rounded-2xl font-black text-lg border-2 border-slate-200 bg-slate-50 text-slate-700 transition">4x</button>
+                            <button type="button" onclick="setCoats(3)" data-coats="3" class="coat-btn py-3 rounded-2xl font-black text-lg border-2 border-slate-700 bg-slate-950 text-slate-200 transition">3x</button>
+                            <button type="button" onclick="setCoats(4)" data-coats="4" class="coat-btn py-3 rounded-2xl font-black text-lg border-2 border-slate-700 bg-slate-950 text-slate-200 transition">4x</button>
                         </div>
-                        <p class="text-xs text-slate-500 font-medium mt-1.5">
+                        <p class="text-xs text-slate-400 font-medium mt-1.5">
                             *Padrão repintura: 2 demãos. Mudança de cor escura para clara: 3 a 4 demãos.
                         </p>
                     </div>
 
                     <div>
-                        <label class="block text-base font-black text-slate-800 mb-2">
+                        <label class="block text-base font-black text-white mb-2">
                             3. Condição / Absorção da Parede:
                         </label>
-                        <select id="wall-condition" onchange="calculatePaint()" class="w-full text-base font-bold bg-slate-50 border-2 border-slate-300 focus:border-vibrantOrange-500 rounded-2xl px-4 py-3.5 outline-none">
+                        <select id="wall-condition" onchange="calculatePaint()" class="w-full text-base font-bold bg-slate-950 text-white border-2 border-slate-700 focus:border-vibrantOrange-500 rounded-2xl px-4 py-3.5 outline-none">
                             <option value="1.0">Parede já pintada / lisa / emassada (Rendimento Normal 100%)</option>
                             <option value="0.85">Reboco novo selado ou massa nova (Absorve +15%)</option>
                             <option value="0.72">Parede muito porosa / rústica / repintura cor forte (Absorve +28%)</option>
@@ -386,50 +366,44 @@
             </div>
 
             <!-- RESULTADO DA TINTA E EMBALAGENS -->
-            <div class="bg-slate-900 text-white rounded-3xl p-5 md:p-7 shadow-xl border-b-4 border-vibrantOrange-500 space-y-6">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-700 pb-5">
+            <div class="bg-gradient-to-br from-slate-900 via-cobalt-950 to-slate-950 text-white rounded-3xl p-5 md:p-7 shadow-xl border-2 border-slate-700 border-b-4 border-b-vibrantOrange-500 space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
                     <div>
                         <span class="text-xs font-black uppercase tracking-wider text-goldYellow-400">Volume Líquido Estimado</span>
-                        <h3 id="result-paint-name" class="text-xl md:text-2xl font-black mt-0.5">Tinta Acrílica Standard (Fosca)</h3>
+                        <h3 id="result-paint-name" class="text-xl md:text-2xl font-black mt-0.5 text-white">Tinta Acrílica Standard (Fosca)</h3>
                         <p id="result-paint-specs" class="text-sm text-slate-300 mt-1">Rendimento técnico: 11 m²/L por demão • 2 demãos</p>
                     </div>
                     <div class="bg-vibrantOrange-500 rounded-2xl px-6 py-4 text-center shadow-lg">
                         <span class="block text-xs font-extrabold uppercase text-orange-100">Total de Tinta Pura</span>
-                        <span id="result-paint-liters" class="text-4xl md:text-5xl font-black tracking-tight">0,0 L</span>
+                        <span id="result-paint-liters" class="text-4xl md:text-5xl font-black tracking-tight text-white">0,0 L</span>
                     </div>
                 </div>
 
-                <!-- Sugestão de Latas / Embalagens -->
                 <div>
                     <h4 class="text-sm font-black uppercase tracking-wider text-emeraldGreen-400 mb-3 flex items-center gap-2">
                         <i class="fa-solid fa-boxes-stacked"></i> Sugestão de Embalagens (Sem desperdício)
                     </h4>
-                    <div id="paint-cans-suggestion" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <!-- Preenchido via JS -->
-                    </div>
+                    <div id="paint-cans-suggestion" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
                 </div>
 
-                <!-- CALCULADORA EXATA DE DILUIÇÃO COM ÁGUA -->
-                <div class="bg-cobalt-950/90 border-2 border-cobalt-500 rounded-2xl p-4 md:p-5 space-y-4">
+                <div class="bg-slate-950/90 border-2 border-sky-500/50 rounded-2xl p-4 md:p-5 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
-                            <h4 class="text-lg font-black text-cyan-300 flex items-center gap-2">
-                                <i class="fa-solid fa-droplet text-cyan-400"></i> Tabela Exata de Diluição (Água Limpa)
+                            <h4 class="text-lg font-black text-sky-300 flex items-center gap-2">
+                                <i class="fa-solid fa-droplet text-sky-400"></i> Tabela Exata de Diluição (Água Limpa)
                             </h4>
                             <p id="dilution-rule-text" class="text-xs md:text-sm text-slate-300">
                                 Diluição recomendada pelo fabricante: 20% na 1ª demão e 10% a 20% nas demais.
                             </p>
                         </div>
-                        <span id="dilution-badge" class="self-start sm:self-center bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 text-xs font-black px-3 py-1.5 rounded-xl">
+                        <span id="dilution-badge" class="self-start sm:self-center bg-sky-500/20 text-sky-300 border border-sky-400/40 text-xs font-black px-3 py-1.5 rounded-xl">
                             Água Potável
                         </span>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="dilution-cards">
-                        <!-- Preenchido via JS -->
-                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="dilution-cards"></div>
 
-                    <div class="bg-white/5 rounded-xl p-3 text-xs text-slate-300 flex items-start gap-2.5">
+                    <div class="bg-amber-950/50 border border-goldYellow-400/30 rounded-xl p-3 text-xs text-slate-200 flex items-start gap-2.5">
                         <i class="fa-solid fa-circle-info text-goldYellow-400 text-base mt-0.5"></i>
                         <span>
                             <strong>Dica de Ouro de Obra:</strong> Nunca despeje água direto na lata de 18L cheia. Transfira a quantidade que vai usar para um balde graduado, adicione a água medida e misture bem com espátula limpa até homogeneizar.
@@ -439,13 +413,10 @@
             </div>
         </section>
 
-        <!-- ========================================================= -->
-        <!-- ABA 3: CALCULADORA DE MASSA CORRIDA (PVA) E ACRÍLICA      -->
-        <!-- ========================================================= -->
+        <!-- ABA 3: CALCULADORA DE MASSA CORRIDA (PVA) E ACRÍLICA -->
         <section id="tab-massa" class="tab-content hidden fade-in space-y-5">
-            <!-- Cabeçalho -->
-            <div class="bg-gradient-to-r from-emeraldGreen-600 to-emeraldGreen-700 text-white rounded-3xl p-5 md:p-6 shadow-lg">
-                <span class="inline-block bg-white text-emeraldGreen-700 text-xs font-black uppercase px-3 py-1 rounded-full mb-2">
+            <div class="bg-gradient-to-r from-emeraldGreen-700 to-teal-800 text-white rounded-3xl p-5 md:p-6 shadow-lg border border-emeraldGreen-400/30">
+                <span class="inline-block bg-slate-950 text-emeraldGreen-400 text-xs font-black uppercase px-3 py-1 rounded-full mb-2">
                     Passo 3 • Nivelamento & Preparação
                 </span>
                 <h2 class="text-2xl md:text-3xl font-black">Massa Corrida PVA & Massa Acrílica</h2>
@@ -454,530 +425,502 @@
                 </p>
             </div>
 
-            <!-- Comparativo Rápido PVA vs Acrílica -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <button type="button" onclick="selectMassaType('pva')" id="btn-massa-pva" class="text-left p-5 rounded-3xl border-4 border-emeraldGreen-500 bg-white shadow-md transition">
+                <button type="button" onclick="selectMassaType('pva')" id="btn-massa-pva" class="text-left p-5 rounded-3xl border-4 border-emeraldGreen-400 bg-slate-900 shadow-md transition">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="bg-emeraldGreen-100 text-emeraldGreen-800 text-xs font-black uppercase px-3 py-1 rounded-full">
+                        <span class="bg-emeraldGreen-950 text-emeraldGreen-300 border border-emeraldGreen-500/40 text-xs font-black uppercase px-3 py-1 rounded-full">
                             Uso Interno Seco
                         </span>
-                        <i id="check-massa-pva" class="fa-solid fa-circle-check text-2xl text-emeraldGreen-600"></i>
+                        <i id="check-massa-pva" class="fa-solid fa-circle-check text-2xl text-emeraldGreen-400"></i>
                     </div>
-                    <h3 class="text-xl font-black text-slate-900">Massa Corrida (PVA)</h3>
-                    <p class="text-sm text-slate-600 mt-1">
-                        Ideal para salas, quartos e tetos internos sem umidade. Mais fácil e macia de lixar. <strong>Não usar em fachadas ou banheiros!</strong>
+                    <h3 class="text-xl font-black text-white">Massa Corrida (PVA)</h3>
+                    <p class="text-sm text-slate-300 mt-1">
+                        Para nivelar e corrigir imperfeições em paredes e tetos internos secos. Não resiste à chuva ou umidade constante.
                     </p>
                 </button>
 
-                <button type="button" onclick="selectMassaType('acrilica')" id="btn-massa-acrilica" class="text-left p-5 rounded-3xl border-2 border-slate-200 bg-white shadow-sm hover:border-cobalt-300 transition">
+                <button type="button" onclick="selectMassaType('acrilica')" id="btn-massa-acrilica" class="text-left p-5 rounded-3xl border-2 border-slate-700 bg-slate-900/80 shadow transition">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="bg-cobalt-100 text-cobalt-800 text-xs font-black uppercase px-3 py-1 rounded-full">
-                            Externa & Interna Úmida
+                        <span class="bg-sky-950 text-sky-300 border border-sky-500/40 text-xs font-black uppercase px-3 py-1 rounded-full">
+                            Áreas Úmidas & Externas
                         </span>
-                        <i id="check-massa-acrilica" class="fa-regular fa-circle text-2xl text-slate-300"></i>
+                        <i id="check-massa-acrilica" class="fa-regular fa-circle text-2xl text-slate-500"></i>
                     </div>
-                    <h3 class="text-xl font-black text-slate-900">Massa Acrílica</h3>
-                    <p class="text-sm text-slate-600 mt-1">
-                        Alta resistência à chuva, sol e umidade. Obrigatória para fachadas, muros, cozinhas, banheiros e lavanderias. Secagem mais dura para lixar.
+                    <h3 class="text-xl font-black text-white">Massa Acrílica</h3>
+                    <p class="text-sm text-slate-300 mt-1">
+                        Resistente à água e intempéries. Ideal para fachadas, muros, banheiros, cozinhas e áreas de serviço.
                     </p>
                 </button>
             </div>
 
-            <!-- Controles de Cálculo de Massa -->
-            <div class="bg-white rounded-3xl p-5 md:p-6 shadow-md border-2 border-emeraldGreen-100 space-y-5">
-                <div class="bg-emeraldGreen-50 p-4 rounded-2xl border-2 border-emeraldGreen-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="bg-slate-900 rounded-3xl p-5 md:p-6 shadow-lg border-2 border-emeraldGreen-500/30 space-y-5">
+                <div class="bg-emerald-950/70 p-4 rounded-2xl border-2 border-emeraldGreen-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <label for="massa-area-input" class="block text-sm font-black text-emeraldGreen-900">
+                        <label for="massa-area-input" class="block text-sm font-black text-emeraldGreen-300">
                             Área Total para Emassar (m²)
                         </label>
-                        <span class="text-xs text-emeraldGreen-700 font-medium">Sincronizada com a Aba 1 ou editável</span>
+                        <span class="text-xs text-slate-300 font-medium">Puxada da Aba 1 ou digite manualmente</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <input type="number" id="massa-area-input" step="0.1" min="0" value="0" oninput="calculateMassa()" class="w-36 text-2xl font-black text-emeraldGreen-900 bg-white border-2 border-emeraldGreen-400 rounded-2xl px-4 py-2.5 text-right outline-none focus:ring-4 focus:ring-emeraldGreen-200">
-                        <span class="text-lg font-black text-emeraldGreen-900">m²</span>
+                        <input type="number" id="massa-area-input" step="0.1" min="0" value="0" oninput="calculateMassa()" class="w-36 text-2xl font-black text-goldYellow-300 bg-slate-950 border-2 border-emeraldGreen-400 rounded-2xl px-4 py-2.5 text-right outline-none focus:ring-4 focus:ring-emeraldGreen-500/30">
+                        <span class="text-lg font-black text-emeraldGreen-300">m²</span>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
-                        <label class="block text-base font-black text-slate-800 mb-2">
-                            Estado / Rugosidade da Superfície:
+                        <label class="block text-base font-black text-white mb-2">
+                            Demãos de Massa:
                         </label>
-                        <select id="massa-surface" onchange="calculateMassa()" class="w-full text-base font-bold bg-slate-50 border-2 border-slate-300 focus:border-emeraldGreen-500 rounded-2xl px-4 py-3.5 outline-none">
-                            <option value="2.5">Parede já lisinha / retoque fino (~2,5 m²/kg)</option>
-                            <option value="2.0" selected>Reboco desempenado fino padrão (~2,0 m²/kg)</option>
-                            <option value="1.5">Reboco médio / parede antiga com ondulações (~1,5 m²/kg)</option>
-                            <option value="1.1">Reboco grosso / rústico que exige enchimento (~1,1 m²/kg)</option>
-                        </select>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" onclick="setMassaCoats(1)" data-mcoats="1" class="mcoat-btn py-3 rounded-2xl font-black text-base border-2 border-slate-700 bg-slate-950 text-slate-200 transition">1 Demão</button>
+                            <button type="button" onclick="setMassaCoats(2)" data-mcoats="2" class="mcoat-btn py-3 rounded-2xl font-black text-base border-2 border-emeraldGreen-500 bg-emeraldGreen-600 text-white shadow transition">2 Demãos</button>
+                            <button type="button" onclick="setMassaCoats(3)" data-mcoats="3" class="mcoat-btn py-3 rounded-2xl font-black text-base border-2 border-slate-700 bg-slate-950 text-slate-200 transition">3 Demãos</button>
+                        </div>
                     </div>
 
                     <div>
-                        <label class="block text-base font-black text-slate-800 mb-2">
-                            Quantidade de Demãos de Massa:
+                        <label class="block text-base font-black text-white mb-2">
+                            Nivelamento / Estado da Parede:
                         </label>
-                        <select id="massa-coats" onchange="calculateMassa()" class="w-full text-base font-bold bg-slate-50 border-2 border-slate-300 focus:border-emeraldGreen-500 rounded-2xl px-4 py-3.5 outline-none">
-                            <option value="1">1 Demão (Apenas correção leve)</option>
-                            <option value="2" selected>2 Demãos Finas (Acabamento liso padrão)</option>
-                            <option value="3">3 Demãos Finas (Nivelamento espelhado)</option>
+                        <select id="massa-surface" onchange="calculateMassa()" class="w-full text-base font-bold bg-slate-950 text-white border-2 border-slate-700 focus:border-emeraldGreen-500 rounded-2xl px-4 py-3.5 outline-none">
+                            <option value="1.0">Reboco desempenado / liso (Rendimento Padrão)</option>
+                            <option value="0.75">Reboco áspero / ondulações moderadas (+25% massa)</option>
+                            <option value="0.60">Parede muito irregular / correção pesada (+40% massa)</option>
                         </select>
                     </div>
                 </div>
             </div>
 
-            <!-- Resultado da Massa -->
-            <div class="bg-slate-900 text-white rounded-3xl p-5 md:p-7 shadow-xl border-b-4 border-emeraldGreen-500 space-y-5">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-700 pb-5">
+            <div class="bg-gradient-to-br from-slate-900 via-emerald-950/60 to-slate-950 text-white rounded-3xl p-5 md:p-7 shadow-xl border-2 border-slate-700 border-b-4 border-b-emeraldGreen-500 space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
                     <div>
-                        <span class="text-xs font-black uppercase tracking-wider text-emeraldGreen-400">Peso Total Necessário</span>
-                        <h3 id="result-massa-title" class="text-xl md:text-2xl font-black mt-0.5">Massa Corrida PVA (Interna)</h3>
-                        <p id="result-massa-desc" class="text-sm text-slate-300 mt-1">Consumo médio: 0,50 kg/m² por demão • 2 demãos</p>
+                        <span class="text-xs font-black uppercase tracking-wider text-emeraldGreen-400">Estimativa em Peso</span>
+                        <h3 id="result-massa-title" class="text-xl md:text-2xl font-black mt-0.5 text-white">Massa Corrida PVA</h3>
+                        <p id="result-massa-specs" class="text-sm text-slate-300 mt-1">Rendimento médio: ~2,0 m²/kg por demão • 2 demãos</p>
                     </div>
                     <div class="bg-emeraldGreen-600 rounded-2xl px-6 py-4 text-center shadow-lg">
-                        <span class="block text-xs font-extrabold uppercase text-emerald-100">Total Estimado</span>
-                        <span id="result-massa-kg" class="text-4xl md:text-5xl font-black tracking-tight">0,0 kg</span>
+                        <span class="block text-xs font-extrabold uppercase text-emerald-100">Total Necessário</span>
+                        <span id="result-massa-kg" class="text-4xl md:text-5xl font-black tracking-tight text-white">0,0 kg</span>
                     </div>
                 </div>
 
                 <div>
                     <h4 class="text-sm font-black uppercase tracking-wider text-goldYellow-400 mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-bucket"></i> Sugestão de Embalagens Comerciais
+                        <i class="fa-solid fa-weight-hanging"></i> Embalagens Comuns no Mercado
                     </h4>
-                    <div id="massa-packages-suggestion" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <!-- Preenchido via JS -->
-                    </div>
+                    <div id="massa-pack-suggestion" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
                 </div>
 
-                <div class="bg-emeraldGreen-950/80 border border-emeraldGreen-700 rounded-2xl p-4 text-sm text-emerald-100 flex items-start gap-3">
-                    <i class="fa-solid fa-triangle-exclamation text-goldYellow-400 text-xl mt-0.5"></i>
-                    <div>
-                        <strong>Regra Técnica Importante:</strong> Nunca aplique camadas grossas de massa de uma só vez para "tapar buracos fundos", pois a massa trinca ao secar. Aplique 2 ou 3 camadas finas raspadas com desempenadeira de aço, respeitando o intervalo de lixamento entre demãos.
-                    </div>
-                </div>
+                <div id="massa-alert-box" class="bg-amber-950/60 border-l-4 border-goldYellow-400 p-4 rounded-2xl text-sm text-amber-100"></div>
             </div>
         </section>
 
-        <!-- ========================================================= -->
-        <!-- ABA 4: GUIA TÉCNICO DO PINTOR (BOAS PRÁTICAS DE OBRA)     -->
-        <!-- ========================================================= -->
-        <section id="tab-guia" class="tab-content hidden fade-in space-y-6">
-            <div class="bg-gradient-to-r from-creativePurple-600 to-cobalt-700 text-white rounded-3xl p-5 md:p-6 shadow-lg">
-                <span class="inline-block bg-goldYellow-400 text-slate-900 text-xs font-black uppercase px-3 py-1 rounded-full mb-2">
-                    Manual Prático de Obra
+        <!-- ABA 4: GUIA TÉCNICO DE PINTURA DE PAREDES -->
+        <section id="tab-guia" class="tab-content hidden fade-in space-y-5">
+            <div class="bg-gradient-to-r from-creativePurple-700 to-indigo-800 text-white rounded-3xl p-5 md:p-6 shadow-lg border border-purple-400/30">
+                <span class="inline-block bg-goldYellow-400 text-slate-950 text-xs font-black uppercase px-3 py-1 rounded-full mb-2">
+                    Passo 4 • Boas Práticas de Obra
                 </span>
-                <h2 class="text-2xl md:text-3xl font-black">Guia Técnico do Pintor</h2>
+                <h2 class="text-2xl md:text-3xl font-black">Guia Técnico Completo do Pintor</h2>
                 <p class="text-purple-100 text-sm md:text-base mt-1">
-                    Preparação de superfície, tabela de lixas, escolha de rolos, tempos de secagem e soluções de patologias.
+                    Tudo sobre preparação de reboco, lixas, rolos, secagem e resolução de problemas em paredes.
                 </p>
             </div>
 
-            <!-- 1. Tabela de Lixas por Etapa -->
-            <div class="bg-white rounded-3xl p-5 md:p-6 shadow-md border-2 border-goldYellow-400">
-                <h3 class="text-xl font-black text-slate-900 flex items-center gap-2.5 mb-4">
-                    <span class="bg-goldYellow-400 text-slate-900 w-9 h-9 rounded-xl flex items-center justify-center">
-                        <i class="fa-solid fa-layer-group"></i>
-                    </span>
-                    Tabela de Lixas Recomendadas por Etapa
+            <div class="bg-slate-900 rounded-3xl p-5 md:p-6 shadow-lg border border-slate-800 space-y-4">
+                <h3 class="text-xl font-black text-sky-300 flex items-center gap-2">
+                    <i class="fa-solid fa-swatchbook text-sky-400"></i> Diferença Prática Entre as Tintas
                 </h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                    <div class="p-4 rounded-2xl bg-orange-50 border-2 border-orange-200">
-                        <span class="inline-block bg-vibrantOrange-500 text-white font-black text-sm px-3 py-1 rounded-xl mb-2">Grão 80 a 100</span>
-                        <h4 class="font-black text-slate-900">Reboco Novo / Grosso</h4>
-                        <p class="text-xs text-slate-700 mt-1 font-medium">Remove grãos soltos de areia e imperfeições grossas antes do Selador Acrílico.</p>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-yellow-50 border-2 border-yellow-300">
-                        <span class="inline-block bg-goldYellow-500 text-slate-900 font-black text-sm px-3 py-1 rounded-xl mb-2">Grão 150 a 180</span>
-                        <h4 class="font-black text-slate-900">1ª Demão de Massa</h4>
-                        <p class="text-xs text-slate-700 mt-1 font-medium">Nivela rebarbas da desempenadeira na Massa Corrida PVA ou Massa Acrílica.</p>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200">
-                        <span class="inline-block bg-emeraldGreen-600 text-white font-black text-sm px-3 py-1 rounded-xl mb-2">Grão 220 a 240</span>
-                        <h4 class="font-black text-slate-900">Acabamento Fino</h4>
-                        <p class="text-xs text-slate-700 mt-1 font-medium">Deixa a massa lisinha como porcelana antes da pintura. Ideal para luz rasante.</p>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-blue-50 border-2 border-blue-200">
-                        <span class="inline-block bg-cobalt-600 text-white font-black text-sm px-3 py-1 rounded-xl mb-2">Grão 320 a 400</span>
-                        <h4 class="font-black text-slate-900">Quebra de Brilho</h4>
-                        <p class="text-xs text-slate-700 mt-1 font-medium">Lixamento leve sobre tinta Semibrilho/Acetinada antiga para dar aderência à nova tinta.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 2. Escolha Certa do Rolo de Pintura -->
-            <div class="bg-white rounded-3xl p-5 md:p-6 shadow-md border-2 border-cobalt-100">
-                <h3 class="text-xl font-black text-slate-900 flex items-center gap-2.5 mb-4">
-                    <span class="bg-cobalt-600 text-white w-9 h-9 rounded-xl flex items-center justify-center">
-                        <i class="fa-solid fa-paint-roller"></i>
-                    </span>
-                    Qual Rolo Usar em Cada Superfície?
-                </h3>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                        <div class="text-cobalt-600 font-black text-base mb-1">Rolo Antirrespingo Pelo Baixo (9mm)</div>
-                        <p class="text-sm text-slate-700">
-                            <strong>Onde usar:</strong> Paredes emassadas lisas, gesso, drywall, tetos e tintas Látex PVA ou Acrílica Acetinada/Semibrilho. Evita efeito "casca de laranja".
-                        </p>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                        <div class="text-vibrantOrange-600 font-black text-base mb-1">Rolo de Lã Pelo Médio/Alto (19mm a 22mm)</div>
-                        <p class="text-sm text-slate-700">
-                            <strong>Onde usar:</strong> Reboco sem massa, paredes texturizadas, muros chapiscados e fachadas. Alcança os poros profundos sem falhar.
-                        </p>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                        <div class="text-creativePurple-600 font-black text-base mb-1">Rolo de Espuma / Veludo (5mm)</div>
-                        <p class="text-sm text-slate-700">
-                            <strong>Onde usar:</strong> Portas de madeira, grades metálicas, esmaltes sintéticos e tintas epóxi. Não usar com tinta de parede comum (gera bolhas).
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 3. Preparação de Superfície e Resolução de Problemas -->
-            <div class="bg-white rounded-3xl p-5 md:p-6 shadow-md border-2 border-creativePurple-100 space-y-4">
-                <h3 class="text-xl font-black text-slate-900 flex items-center gap-2.5">
-                    <span class="bg-creativePurple-600 text-white w-9 h-9 rounded-xl flex items-center justify-center">
-                        <i class="fa-solid fa-screwdriver-wrench"></i>
-                    </span>
-                    Preparação de Parede & Diagnóstico de Problemas
-                </h3>
-
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="p-4 rounded-2xl border-l-4 border-cobalt-600 bg-cobalt-50/50">
-                        <h4 class="font-black text-cobalt-900 text-base">1. Reboco Novo (Cura de 28 dias)</h4>
-                        <p class="text-sm text-slate-700 mt-1">
-                            Aguarde no mínimo <strong>28 dias</strong> para cura do cimento (evita manchas alcalinas). Lixe (grão 100), varra o pó, aplique <strong>1 demão de Selador Acrílico</strong> e só depois entre com a Massa Corrida/Acrílica.
+                    <div class="p-4 rounded-2xl bg-slate-950 border-2 border-sky-500/30">
+                        <div class="font-black text-sky-300 text-base mb-1">Tinta Látex PVA</div>
+                        <p class="text-sm text-slate-300">
+                            À base de água, acabamento fosco, secagem rápida e pouco odor. <strong>Indicada para tetos e paredes internas secas</strong> (quartos, salas). Não aguenta lavagem pesada nem chuva.
                         </p>
                     </div>
-
-                    <div class="p-4 rounded-2xl border-l-4 border-vibrantOrange-500 bg-vibrantOrange-50/50">
-                        <h4 class="font-black text-vibrantOrange-900 text-base">2. Parede Descascando / Calcinação / Gesso</h4>
-                        <p class="text-sm text-slate-700 mt-1">
-                            Raspe todas as partes soltas com espátula. Aplique <strong>1 demão de Fundo Preparador de Paredes</strong> (nunca Selador aqui!). O Fundo aglutina as partículas soltas e cria ponte de aderência.
+                    <div class="p-4 rounded-2xl bg-slate-950 border-2 border-vibrantOrange-500/40">
+                        <div class="font-black text-orange-400 text-base mb-1">Tinta Acrílica (Standard / Premium)</div>
+                        <p class="text-sm text-slate-300">
+                            Resina acrílica com maior resistência à umidade, limpeza e sol. A <strong>Premium</strong> rende mais e tem maior lavabilidade; disponível em Fosco, Acetinado e Semibrilho.
                         </p>
                     </div>
-
-                    <div class="p-4 rounded-2xl border-l-4 border-emeraldGreen-600 bg-emeraldGreen-50/50">
-                        <h4 class="font-black text-emeraldGreen-900 text-base">3. Parede com Mofo, Limo ou Bolor</h4>
-                        <p class="text-sm text-slate-700 mt-1">
-                            Lave com solução de <strong>Água Sanitária + Água Limpa (1:1)</strong> usando escova. Deixe agir por 30 minutos, enxágue bem com água pura e aguarde secar totalmente antes de pintar.
+                    <div class="p-4 rounded-2xl bg-slate-950 border-2 border-emeraldGreen-500/40">
+                        <div class="font-black text-emeraldGreen-400 text-base mb-1">Selador Acrílico vs. Fundo Preparador</div>
+                        <p class="text-sm text-slate-300">
+                            <strong>Selador:</strong> sela reboco novo curado (mínimo 28 dias). <strong>Fundo Preparador:</strong> fixa pintura descascada, cal ou parede soltando pó ("calcinação").
                         </p>
                     </div>
-
-                    <div class="p-4 rounded-2xl border-l-4 border-creativePurple-600 bg-creativePurple-50/50">
-                        <h4 class="font-black text-creativePurple-900 text-base">4. Bolhas na Pintura (Saponificação/Umidade)</h4>
-                        <p class="text-sm text-slate-700 mt-1">
-                            Se estourar a bolha e sair pó branco, é umidade de rodapé/infiltração. Resolva o vazamento, raspe, aplique impermeabilizante rígido/argamassa polimérica antes de emassar novamente.
+                    <div class="p-4 rounded-2xl bg-slate-950 border-2 border-purple-500/40">
+                        <div class="font-black text-purple-300 text-base mb-1">Tinta Emborrachada / Fachada</div>
+                        <p class="text-sm text-slate-300">
+                            Forma película elástica que acompanha microfissuras e bloqueia água da chuva em áreas externas e fachadas expostas.
                         </p>
                     </div>
                 </div>
             </div>
 
-            <!-- 4. Tempos Médios de Secagem & Dicas para Não Manchar -->
-            <div class="bg-slate-900 text-white rounded-3xl p-5 md:p-6 shadow-xl space-y-4">
-                <h3 class="text-xl font-black text-goldYellow-400 flex items-center gap-2">
-                    <i class="fa-solid fa-clock"></i> Tempos Médios de Secagem & Dicas Anti-Manchas
+            <div class="bg-slate-900 rounded-3xl p-5 md:p-6 shadow-lg border border-slate-800 space-y-4">
+                <h3 class="text-xl font-black text-goldYellow-300 flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group text-goldYellow-400"></i> Lixas, Altura do Rolo e Secagem
                 </h3>
-                <div class="grid grid-cols-3 gap-3 text-center">
-                    <div class="bg-white/10 rounded-2xl p-3.5">
-                        <div class="text-xs uppercase font-bold text-slate-300">Ao Toque</div>
-                        <div class="text-xl md:text-2xl font-black text-cyan-300 mt-1">30m a 1h</div>
-                    </div>
-                    <div class="bg-white/10 rounded-2xl p-3.5">
-                        <div class="text-xs uppercase font-bold text-slate-300">Entre Demãos</div>
-                        <div class="text-xl md:text-2xl font-black text-goldYellow-400 mt-1">4 horas</div>
-                    </div>
-                    <div class="bg-white/10 rounded-2xl p-3.5">
-                        <div class="text-xs uppercase font-bold text-slate-300">Cura Total</div>
-                        <div class="text-xl md:text-2xl font-black text-emeraldGreen-400 mt-1">12 a 24h</div>
-                    </div>
+                <div class="overflow-x-auto rounded-2xl border border-slate-700">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-950 text-goldYellow-300 border-b border-slate-700">
+                                <th class="p-3.5 font-black">Etapa / Item</th>
+                                <th class="p-3.5 font-black">Especificação</th>
+                                <th class="p-3.5 font-black">Observação Prática</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800 text-slate-200 bg-slate-900">
+                            <tr>
+                                <td class="p-3.5 font-bold text-white">Lixa para Massa</td>
+                                <td class="p-3.5 font-bold text-sky-300">Grão 150 ou 180 / 220</td>
+                                <td class="p-3.5">Use taco de lixamento e iluminação lateral para ver defeitos.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-bold text-white">Lixa entre Demãos</td>
+                                <td class="p-3.5 font-bold text-sky-300">Grão 220 a 360</td>
+                                <td class="p-3.5">Apenas para quebrar grãos e melhorar aderência em acetinado/semibrilho.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-bold text-white">Rolo Parede Lisa / Massa</td>
+                                <td class="p-3.5 font-bold text-orange-300">Lã Baixa (9mm a 12mm)</td>
+                                <td class="p-3.5">Evita excesso de textura ("casca de laranja") em tintas acetinadas.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-bold text-white">Rolo Reboco / Fachada</td>
+                                <td class="p-3.5 font-bold text-orange-300">Lã Média/Alta (19mm a 25mm)</td>
+                                <td class="p-3.5">Alcança melhor o fundo dos poros e superfícies rústicas.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-bold text-white">Intervalo entre Demãos</td>
+                                <td class="p-3.5 font-bold text-emeraldGreen-400">4h (média)</td>
+                                <td class="p-3.5">Em dias úmidos ou frios, aguarde mais tempo antes da próxima demão.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-bold text-white">Cura do Reboco Novo</td>
+                                <td class="p-3.5 font-bold text-emeraldGreen-400">28 dias</td>
+                                <td class="p-3.5">Reboco fresco tem alta alcalinidade que mancha e descasca a tinta.</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-                <ul class="text-sm text-slate-200 space-y-2 pt-2">
-                    <li><i class="fa-solid fa-check text-emeraldGreen-400 mr-2"></i><strong>Recorte primeiro:</strong> Faça os recortes nos cantos e rodapés com trincha 1,5" ou 2" e role a parede logo em seguida enquanto o recorte ainda está úmido ("molhado no molhado") para não dar diferença de brilho.</li>
-                    <li><i class="fa-solid fa-check text-emeraldGreen-400 mr-2"></i><strong>Sempre repasse no mesmo sentido:</strong> Role em "W" para espalhar e finalize passando o rolo de cima para baixo sem apertar contra a parede.</li>
-                    <li><i class="fa-solid fa-check text-emeraldGreen-400 mr-2"></i><strong>Limpeza pós-lixamento:</strong> Passe vassoura de pelo macio ou pano levemente úmido após lixar a massa. Pó na parede faz a tinta descascar em placas!</li>
-                </ul>
             </div>
         </section>
 
-        <!-- ========================================================= -->
-        <!-- ABA 5: RESUMO TÉCNICO & COMPARTILHAMENTO (WHATSAPP/COPIAR)-->
-        <!-- ========================================================= -->
+        <!-- ABA 5: LISTA FINAL TÉCNICA (SEM PREÇOS) -->
         <section id="tab-resumo" class="tab-content hidden fade-in space-y-5">
-            <div class="bg-gradient-to-r from-cobalt-700 to-emeraldGreen-700 text-white rounded-3xl p-5 md:p-6 shadow-lg">
-                <span class="inline-block bg-white text-cobalt-800 text-xs font-black uppercase px-3 py-1 rounded-full mb-2">
-                    Relatório de Obra • Sem Valores
+            <div class="bg-gradient-to-r from-cobalt-700 to-emeraldGreen-700 text-white rounded-3xl p-5 md:p-6 shadow-lg border border-white/15">
+                <span class="inline-block bg-goldYellow-400 text-slate-950 text-xs font-black uppercase px-3 py-1 rounded-full mb-2">
+                    Passo 5 • Relatório Técnico Sem Valores
                 </span>
-                <h2 class="text-2xl md:text-3xl font-black">Lista Técnica de Materiais</h2>
-                <p class="text-blue-100 text-sm md:text-base mt-1">
-                    Copie ou envie direto no WhatsApp do cliente ou da loja de tintas apenas as quantidades técnicas.
+                <h2 class="text-2xl md:text-3xl font-black">Resumo de Metragens, Rendimentos e Diluição</h2>
+                <p class="text-cobalt-100 text-sm md:text-base mt-1">
+                    Copie ou envie pelo WhatsApp apenas as quantidades técnicas e instruções de diluição.
                 </p>
             </div>
 
-            <!-- Campo Opcional de Nome do Cliente / Obra -->
-            <div class="bg-white rounded-3xl p-5 shadow-md border border-slate-200">
-                <label class="block text-sm font-black text-slate-700 mb-1.5">
-                    Identificação da Obra / Cliente (Opcional):
-                </label>
-                <input type="text" id="project-client-name" oninput="updateSummaryText()" placeholder="Ex: Residência Sr. Carlos - Pintura Interna" class="w-full text-base font-bold bg-slate-50 border-2 border-slate-200 focus:border-cobalt-500 rounded-2xl px-4 py-3 outline-none">
-            </div>
-
-            <!-- Pré-visualização do Relatório -->
-            <div class="bg-white rounded-3xl p-5 md:p-6 shadow-md border-2 border-cobalt-200">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="text-xs font-black uppercase tracking-wider text-cobalt-700">
-                        <i class="fa-solid fa-file-lines mr-1"></i> Texto Pronto para Enviar
-                    </span>
-                    <span class="text-xs font-bold text-slate-400">100% Técnico (Sem Preços)</span>
-                </div>
-                <pre id="summary-preview-box" class="bg-slate-900 text-emerald-300 font-mono text-xs md:text-sm p-4 md:p-5 rounded-2xl whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
-                    <button type="button" onclick="copyTechnicalSummary()" class="bg-cobalt-600 hover:bg-cobalt-700 active:scale-[0.99] text-white font-extrabold py-4 px-5 rounded-2xl shadow-lg flex items-center justify-center gap-2.5 text-base transition">
-                        <i class="fa-solid fa-copy text-xl"></i>
-                        Copiar Lista Completa
+            <div class="bg-slate-900 rounded-3xl p-5 md:p-6 shadow-lg border-2 border-slate-700 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-black text-goldYellow-300">
+                        <i class="fa-solid fa-clipboard-list mr-1.5"></i> Ficha Técnica Gerada
+                    </h3>
+                    <button onclick="updateSummaryReport()" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 text-sky-300 px-3 py-1.5 rounded-xl border border-slate-600 transition">
+                        <i class="fa-solid fa-rotate mr-1"></i> Atualizar Agora
                     </button>
-                    <button type="button" onclick="shareWhatsApp()" class="bg-emeraldGreen-600 hover:bg-emeraldGreen-700 active:scale-[0.99] text-white font-extrabold py-4 px-5 rounded-2xl shadow-lg flex items-center justify-center gap-2.5 text-base transition">
-                        <i class="fa-brands fa-whatsapp text-2xl"></i>
-                        Enviar pelo WhatsApp
+                </div>
+
+                <pre id="summary-text-box" class="bg-slate-950 text-slate-100 p-4 rounded-2xl border border-slate-800 text-xs sm:text-sm font-mono whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <button onclick="copySummary()" class="bg-cobalt-600 hover:bg-cobalt-500 text-white font-extrabold py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-copy"></i> Copiar Ficha Técnica
+                    </button>
+                    <button onclick="shareWhatsApp()" class="bg-emeraldGreen-600 hover:bg-emeraldGreen-500 text-white font-extrabold py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 transition">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Enviar no WhatsApp
                     </button>
                 </div>
             </div>
         </section>
-
     </main>
 
-    <!-- Navegação Inferior Fixa para Celular (Uso fácil com uma mão) -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] z-40 px-1.5 py-1.5">
-        <div class="grid grid-cols-5 gap-1">
-            <button onclick="switchTab('area')" data-tab="area" class="nav-btn-mobile flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-cobalt-700 bg-cobalt-50 font-black transition">
-                <i class="fa-solid fa-ruler-combined text-lg mb-0.5"></i>
-                <span class="text-[11px] leading-tight">Medidas</span>
+    <!-- Navegação Inferior Mobile -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-slate-950/95 backdrop-blur-md border-t-2 border-slate-800 z-40 shadow-2xl">
+        <div class="grid grid-cols-5 px-1 py-1.5">
+            <button onclick="switchTab('area')" data-tab="area" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-goldYellow-300 bg-cobalt-950 border border-goldYellow-400/40 font-extrabold text-[11px] transition">
+                <i class="fa-solid fa-ruler-combined text-base mb-0.5"></i>
+                <span>Medidas</span>
             </button>
-            <button onclick="switchTab('tinta')" data-tab="tinta" class="nav-btn-mobile flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-slate-500 font-bold transition">
-                <i class="fa-solid fa-fill-drip text-lg mb-0.5"></i>
-                <span class="text-[11px] leading-tight">Tintas</span>
+            <button onclick="switchTab('tinta')" data-tab="tinta" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[11px] transition">
+                <i class="fa-solid fa-fill-drip text-base mb-0.5"></i>
+                <span>Tintas</span>
             </button>
-            <button onclick="switchTab('massa')" data-tab="massa" class="nav-btn-mobile flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-slate-500 font-bold transition">
-                <i class="fa-solid fa-trowel text-lg mb-0.5"></i>
-                <span class="text-[11px] leading-tight">Massa</span>
+            <button onclick="switchTab('massa')" data-tab="massa" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[11px] transition">
+                <i class="fa-solid fa-trowel text-base mb-0.5"></i>
+                <span>Massas</span>
             </button>
-            <button onclick="switchTab('guia')" data-tab="guia" class="nav-btn-mobile flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-slate-500 font-bold transition">
-                <i class="fa-solid fa-book-open text-lg mb-0.5"></i>
-                <span class="text-[11px] leading-tight">Guia</span>
+            <button onclick="switchTab('guia')" data-tab="guia" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[11px] transition">
+                <i class="fa-solid fa-book-open text-base mb-0.5"></i>
+                <span>Guia</span>
             </button>
-            <button onclick="switchTab('resumo')" data-tab="resumo" class="nav-btn-mobile flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-slate-500 font-bold transition">
-                <i class="fa-solid fa-share-nodes text-lg mb-0.5"></i>
-                <span class="text-[11px] leading-tight">Enviar</span>
+            <button onclick="switchTab('resumo')" data-tab="resumo" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-bold text-[11px] transition">
+                <i class="fa-solid fa-share-nodes text-base mb-0.5"></i>
+                <span>Lista</span>
             </button>
         </div>
     </nav>
 
-    <!-- ========================================================= -->
-    <!-- LÓGICA JAVASCRIPT COMPLETA                                -->
-    <!-- ========================================================= -->
     <script>
-        // ==========================================
-        // 1. BANCO DE DADOS TÉCNICO DE TINTAS E FUNDOS
-        // ==========================================
-        const PAINT_CATALOG = [
+        const PAINT_TYPES = [
             {
                 id: 'latex_pva',
-                name: 'Tinta Látex PVA (Econômica / Standard)',
-                tag: 'Uso Interno Seco • Tetos e Paredes',
-                tagColor: 'bg-blue-100 text-blue-800',
-                yieldPerLiter: 9.0, // Média 8 a 10 m²/L por demão
-                yieldRange: '8 a 10 m²/L por demão',
-                dilutionFirst: 25, // % água na 1ª demão
-                dilutionNext: 15,  // % água nas demais demãos
-                dilutionLabel: '20% a 30% na 1ª demão • 10% a 20% nas demais',
-                desc: 'Acabamento fosco aveludado. Indicada para tetos de gesso/reboco e ambientes internos sem umidade.'
+                name: 'Látex PVA (Fosco)',
+                tag: 'Interno / Teto',
+                tagColor: 'bg-sky-950 text-sky-300 border border-sky-500/40',
+                yieldPerCoat: 11.0,
+                dilute1: 0.30,
+                diluteNext: 0.20,
+                ruleText: 'Diluição recomendada: 30% na 1ª demão e 20% nas demais com água potável.',
+                desc: 'Ideal para tetos e paredes internas secas. Não lavável.'
             },
             {
-                id: 'acrilica_standard',
-                name: 'Tinta Acrílica Standard (Fosca)',
-                tag: 'Interno & Externo • Boa Cobertura',
-                tagColor: 'bg-orange-100 text-orange-800',
-                yieldPerLiter: 11.0, // Média 10 a 12 m²/L por demão
-                yieldRange: '10 a 12 m²/L por demão',
-                dilutionFirst: 20,
-                dilutionNext: 15,
-                dilutionLabel: '20% na 1ª demão • 10% a 20% nas demais',
-                desc: 'Resistente à umidade e lavabilidade moderada. Ótimo custo-benefício técnico para áreas internas e externas.'
+                id: 'acrilica_std',
+                name: 'Acrílica Standard',
+                tag: 'Uso Geral',
+                tagColor: 'bg-orange-950 text-orange-300 border border-orange-500/40',
+                yieldPerCoat: 11.0,
+                dilute1: 0.20,
+                diluteNext: 0.15,
+                ruleText: 'Diluição recomendada: 20% na 1ª demão e 10% a 20% nas demais (média 15%).',
+                desc: 'Bom equilíbrio entre cobertura e rendimento para ambientes internos e externos abrigados.'
             },
             {
-                id: 'acrilica_premium',
-                name: 'Tinta Acrílica Premium (Fosca / Acetinada / Semibrilho)',
-                tag: 'Alta Lavabilidade • Máximo Rendimento',
-                tagColor: 'bg-purple-100 text-purple-800',
-                yieldPerLiter: 13.5, // Média 12 a 15 m²/L por demão
-                yieldRange: '12 a 15 m²/L por demão',
-                dilutionFirst: 20,
-                dilutionNext: 10,
-                dilutionLabel: '20% na 1ª demão • 10% nas demais (ou conforme lata)',
-                desc: 'Altíssima cobertura, baixo respingo e super lavável. Ideal para salas, corredores e quartos.'
+                id: 'acrilica_prem',
+                name: 'Acrílica Premium',
+                tag: 'Alto Rendimento',
+                tagColor: 'bg-purple-950 text-purple-300 border border-purple-500/40',
+                yieldPerCoat: 13.5,
+                dilute1: 0.20,
+                diluteNext: 0.10,
+                ruleText: 'Diluição recomendada: 20% na 1ª demão e 10% nas demais com água limpa.',
+                desc: 'Maior rendimento, lavabilidade superior e ótima resistência ao tempo.'
             },
             {
-                id: 'acrilica_emborrachada',
-                name: 'Tinta Acrílica Super Premium / Emborrachada',
-                tag: 'Fachadas & Muros • Impermeável',
-                tagColor: 'bg-emerald-100 text-emerald-800',
-                yieldPerLiter: 11.5, // Média 10 a 14 m²/L por demão
-                yieldRange: '10 a 14 m²/L por demão',
-                dilutionFirst: 10,
-                dilutionNext: 10,
-                dilutionLabel: 'Máximo 10% de água potável em todas as demãos',
-                desc: 'Forma película flexível que cobre microfissuras e protege contra batida de chuva e maresia.'
+                id: 'emborrachada',
+                name: 'Emborrachada / Fachada',
+                tag: 'Impermeável',
+                tagColor: 'bg-emerald-950 text-emeraldGreen-300 border border-emeraldGreen-500/40',
+                yieldPerCoat: 9.0,
+                dilute1: 0.15,
+                diluteNext: 0.10,
+                ruleText: 'Diluição recomendada: até 15% na 1ª demão e 10% nas demais (ou conforme lata).',
+                desc: 'Película flexível contra batida de chuva e microfissuras em fachadas.'
             },
             {
-                id: 'selador_acrilico',
-                name: 'Selador Acrílico Pigmentado',
-                tag: 'Parede Nova / Reboco Curado (1 Demão)',
-                tagColor: 'bg-yellow-100 text-yellow-800',
-                yieldPerLiter: 11.0, // Média 10 a 12 m²/L
-                yieldRange: '10 a 12 m²/L (1 demão)',
-                dilutionFirst: 15,
-                dilutionNext: 15,
-                dilutionLabel: '10% a 20% de água limpa (aplicação em 1 demão)',
-                desc: 'Uniformiza a absorção do reboco novo, aumenta o rendimento da tinta e melhora a aderência da massa.'
+                id: 'selador',
+                name: 'Selador Acrílico',
+                tag: 'Reboco Novo',
+                tagColor: 'bg-amber-950 text-goldYellow-300 border border-goldYellow-400/40',
+                yieldPerCoat: 7.5,
+                dilute1: 0.10,
+                diluteNext: 0.10,
+                ruleText: 'Diluição recomendada: 10% a 15% de água limpa em reboco curado (28 dias).',
+                desc: 'Uniformiza a absorção de reboco novo antes da massa ou tinta.'
             },
             {
-                id: 'fundo_preparador',
-                name: 'Fundo Preparador de Paredes',
-                tag: 'Parede Descascando / Gesso / Cal (1 Demão)',
-                tagColor: 'bg-red-100 text-red-800',
-                yieldPerLiter: 12.0, // Média 10 a 14 m²/L
-                yieldRange: '10 a 14 m²/L (1 demão)',
-                dilutionFirst: 20,
-                dilutionNext: 20,
-                dilutionLabel: '10% a 30% de água (até 100% em gesso muito poroso)',
-                desc: 'Fixa partículas soltas, poeira de gesso, paredes caiadas ou tintas antigas descascando.'
+                id: 'fundo_prep',
+                name: 'Fundo Preparador',
+                tag: 'Fixador de Parede',
+                tagColor: 'bg-rose-950 text-rose-300 border border-rose-500/40',
+                yieldPerCoat: 9.5,
+                dilute1: 0.10,
+                diluteNext: 0.10,
+                ruleText: 'Diluição recomendada: 10% a 20% com água (ou sem diluir em superfícies muito fracas).',
+                desc: 'Consolida pintura descascada, cal ou reboco soltando pó.'
             }
         ];
 
-        // ==========================================
-        // 2. ESTADO GLOBAL DA APLICAÇÃO
-        // ==========================================
         let state = {
-            surfaces: [
-                { id: 1, name: 'Parede Principal Sala', width: 4.50, height: 2.80, area: 12.60 },
-                { id: 2, name: 'Parede TV Sala', width: 3.80, height: 2.80, area: 10.64 }
-            ],
-            deductions: [
-                { id: 101, name: 'Porta Padrão (0,80x2,10)', width: 0.80, height: 2.10, area: 1.68 }
-            ],
-            selectedPaintId: 'acrilica_standard',
-            coats: 2,
-            massaType: 'pva', // 'pva' ou 'acrilica'
-            lastPaintResult: { liters: 0, cansText: '', dilutionText: '' },
-            lastMassaResult: { kg: 0, packagesText: '' }
+            measurements: [],
+            selectedPaintId: 'acrilica_std',
+            paintCoats: 2,
+            massaType: 'pva',
+            massaCoats: 2
         };
 
-        // ==========================================
-        // 3. NOTIFICAÇÕES VISUAIS (SUBSTITUI ALERT)
-        // ==========================================
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const colors = {
-                success: 'bg-emeraldGreen-600 border-emeraldGreen-400 text-white',
-                info: 'bg-cobalt-700 border-cobalt-400 text-white',
-                warn: 'bg-vibrantOrange-600 border-orange-300 text-white'
-            };
-            const icons = {
-                success: 'fa-circle-check',
-                info: 'fa-circle-info',
-                warn: 'fa-triangle-exclamation'
-            };
-
-            toast.className = `${colors[type] || colors.info} border-2 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 font-bold text-sm pointer-events-auto fade-in`;
-            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-lg"></i><span>${message}</span>`;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.3s ease';
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
+        function loadState() {
+            try {
+                const saved = localStorage.getItem('pintorpro_state_v1');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state = { ...state, ...parsed };
+                }
+            } catch (e) {
+                console.warn('Erro ao carregar dados salvos:', e);
+            }
         }
 
-        // ==========================================
-        // 4. NAVEGAÇÃO ENTRE ABAS
-        // ==========================================
-        function switchTab(tabName) {
-            // Esconde todas as seções
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            // Mostra a selecionada
-            const target = document.getElementById(`tab-${tabName}`);
-            if (target) target.classList.remove('hidden');
+        function saveState() {
+            try {
+                localStorage.setItem('pintorpro_state_v1', JSON.stringify(state));
+            } catch (e) {
+                console.warn('Erro ao salvar dados:', e);
+            }
+        }
 
-            // Atualiza botões Desktop
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                info: 'bg-cobalt-700 text-white border-sky-400',
+                success: 'bg-emeraldGreen-700 text-white border-emeraldGreen-400',
+                warning: 'bg-amber-950 text-goldYellow-300 border-goldYellow-400',
+                error: 'bg-rose-950 text-rose-200 border-rose-400'
+            };
+            const icons = {
+                info: 'fa-circle-info',
+                success: 'fa-circle-check',
+                warning: 'fa-triangle-exclamation',
+                error: 'fa-circle-xmark'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl shadow-2xl border-2 font-bold text-sm fade-in ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-lg"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-8px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 2800);
+        }
+
+        function formatBR(num, decimals = 2) {
+            return Number(num || 0).toLocaleString('pt-BR', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tabName}`);
+            if (target) {
+                target.classList.remove('hidden');
+                target.classList.remove('fade-in');
+                void target.offsetWidth;
+                target.classList.add('fade-in');
+            }
+
             document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
-                if (btn.dataset.tab === tabName) {
-                    btn.className = 'nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-black text-sm transition-all bg-white text-cobalt-700 shadow-md';
-                } else {
-                    btn.className = 'nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm transition-all text-white hover:bg-white/15';
-                }
+                const active = btn.dataset.tab === tabName;
+                btn.className = `nav-btn-desktop flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm transition-all ${
+                    active ? 'bg-goldYellow-400 text-slate-950 shadow' : 'text-slate-200 hover:bg-slate-800'
+                }`;
             });
 
-            // Atualiza botões Mobile
             document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
-                if (btn.dataset.tab === tabName) {
-                    btn.className = 'nav-btn-mobile flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-cobalt-700 bg-cobalt-100 font-black transition';
-                } else {
-                    btn.className = 'nav-btn-mobile flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-slate-500 font-bold transition';
-                }
+                const active = btn.dataset.tab === tabName;
+                btn.className = `nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] transition ${
+                    active ? 'text-goldYellow-300 bg-cobalt-950 border border-goldYellow-400/40 font-extrabold' : 'text-slate-400 font-bold'
+                }`;
             });
 
             if (tabName === 'resumo') {
-                updateSummaryText();
+                updateSummaryReport();
             }
+
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // ==========================================
-        // 5. FUNÇÕES DA CALCULADORA DE ÁREA (m²)
-        // ==========================================
-        function formatBR(num) {
-            return num.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        function getAreaTotals() {
+            let gross = 0;
+            let deduction = 0;
+            state.measurements.forEach(item => {
+                if (item.type === 'deduction') {
+                    deduction += item.area;
+                } else {
+                    gross += item.area;
+                }
+            });
+            const net = Math.max(0, gross - deduction);
+            return { gross, deduction, net };
         }
 
-        function setQuickHeight(val) {
-            document.getElementById('surf-height').value = val.toFixed(2);
-            showToast(`Altura definida para ${formatBR(val)}m`, 'info');
+        function setQuickHeight(h) {
+            document.getElementById('surf-height').value = h.toFixed(2);
+            showToast(`Altura definida para ${formatBR(h)}m`, 'info');
         }
 
         function addFullRoomModal() {
-            const box = document.getElementById('full-room-box');
-            box.classList.toggle('hidden');
+            document.getElementById('full-room-box').classList.toggle('hidden');
+        }
+
+        function addSurface() {
+            const nameInput = document.getElementById('surf-name');
+            const wInput = document.getElementById('surf-width');
+            const hInput = document.getElementById('surf-height');
+
+            const w = parseFloat(wInput.value);
+            const h = parseFloat(hInput.value);
+
+            if (!w || !h || w <= 0 || h <= 0) {
+                showToast('Informe largura e altura maiores que zero.', 'warning');
+                return;
+            }
+
+            const area = w * h;
+            const name = nameInput.value.trim() || `Superfície ${state.measurements.length + 1}`;
+
+            state.measurements.push({
+                id: Date.now() + Math.random(),
+                name,
+                type: 'surface',
+                details: `${formatBR(w)}m × ${formatBR(h)}m`,
+                area
+            });
+
+            nameInput.value = '';
+            wInput.value = '';
+            hInput.value = '';
+            saveState();
+            renderMeasurements();
+            showToast(`Adicionado: ${name} (${formatBR(area)} m²)`, 'success');
         }
 
         function addFullRoom() {
-            const roomName = document.getElementById('room-name').value.trim() || 'Cômodo';
+            const name = (document.getElementById('room-name').value || '').trim() || 'Cômodo';
             const len = parseFloat(document.getElementById('room-len').value);
             const wid = parseFloat(document.getElementById('room-wid').value);
             const hei = parseFloat(document.getElementById('room-hei').value);
             const includeCeiling = document.getElementById('room-include-ceiling').checked;
 
-            if (!len || len <= 0 || !wid || wid <= 0 || !hei || hei <= 0) {
-                showToast('Preencha comprimento, largura e altura válidos!', 'warn');
+            if (!len || !wid || !hei || len <= 0 || wid <= 0 || hei <= 0) {
+                showToast('Preencha comprimento, largura e altura do cômodo.', 'warning');
                 return;
             }
 
-            const now = Date.now();
-            state.surfaces.push(
-                { id: now + 1, name: `${roomName} - Parede 1 (${formatBR(len)}m)`, width: len, height: hei, area: len * hei },
-                { id: now + 2, name: `${roomName} - Parede 2 (${formatBR(len)}m)`, width: len, height: hei, area: len * hei },
-                { id: now + 3, name: `${roomName} - Parede 3 (${formatBR(wid)}m)`, width: wid, height: hei, area: wid * hei },
-                { id: now + 4, name: `${roomName} - Parede 4 (${formatBR(wid)}m)`, width: wid, height: hei, area: wid * hei }
-            );
+            const perimeter = 2 * (len + wid);
+            const wallsArea = perimeter * hei;
+            state.measurements.push({
+                id: Date.now() + Math.random(),
+                name: `${name} (4 Paredes)`,
+                type: 'surface',
+                details: `Perímetro ${formatBR(perimeter)}m × Alt. ${formatBR(hei)}m`,
+                area: wallsArea
+            });
 
             if (includeCeiling) {
-                state.surfaces.push({
-                    id: now + 5,
-                    name: `${roomName} - Teto`,
-                    width: len,
-                    height: wid,
-                    area: len * wid
+                const ceilArea = len * wid;
+                state.measurements.push({
+                    id: Date.now() + Math.random(),
+                    name: `${name} (Teto)`,
+                    type: 'surface',
+                    details: `${formatBR(len)}m × ${formatBR(wid)}m`,
+                    area: ceilArea
                 });
             }
 
@@ -986,579 +929,464 @@
             document.getElementById('room-wid').value = '';
             document.getElementById('full-room-box').classList.add('hidden');
 
-            recalculateArea(true);
-            showToast(`Cômodo "${roomName}" adicionado com sucesso!`, 'success');
+            saveState();
+            renderMeasurements();
+            showToast(`Cômodo "${name}" adicionado!`, 'success');
         }
 
-        function addSurface() {
-            const nameInput = document.getElementById('surf-name');
-            const widthInput = document.getElementById('surf-width');
-            const heightInput = document.getElementById('surf-height');
-
-            const width = parseFloat(widthInput.value);
-            const height = parseFloat(heightInput.value);
-
-            if (!width || width <= 0 || !height || height <= 0) {
-                showToast('Informe a Largura e a Altura em metros!', 'warn');
-                return;
-            }
-
-            const count = state.surfaces.length + 1;
-            const name = nameInput.value.trim() || `Parede / Superfície ${count}`;
-            const area = width * height;
-
-            state.surfaces.push({
-                id: Date.now(),
-                name,
-                width,
-                height,
-                area
-            });
-
-            nameInput.value = '';
-            widthInput.value = '';
-            // Mantém a altura se o pintor estiver medindo várias paredes do mesmo cômodo
-            recalculateArea(true);
-            showToast(`${name} (${formatBR(area)} m²) adicionada!`, 'success');
-        }
-
-        function addDeduction(name, width, height) {
-            const area = width * height;
-            state.deductions.push({
+        function addDeduction(name, w, h) {
+            const area = w * h;
+            state.measurements.push({
                 id: Date.now() + Math.random(),
                 name,
-                width,
-                height,
+                type: 'deduction',
+                details: `${formatBR(w)}m × ${formatBR(h)}m`,
                 area
             });
-            recalculateArea(true);
+            saveState();
+            renderMeasurements();
             showToast(`Descontado: ${name} (-${formatBR(area)} m²)`, 'info');
         }
 
         function addCustomDeduction() {
-            const nameInput = document.getElementById('ded-name');
-            const widthInput = document.getElementById('ded-width');
-            const heightInput = document.getElementById('ded-height');
+            const name = (document.getElementById('ded-name').value || '').trim() || 'Vão / Abertura';
+            const w = parseFloat(document.getElementById('ded-width').value);
+            const h = parseFloat(document.getElementById('ded-height').value);
 
-            const width = parseFloat(widthInput.value);
-            const height = parseFloat(heightInput.value);
-
-            if (!width || width <= 0 || !height || height <= 0) {
-                showToast('Informe largura e altura do vão a descontar!', 'warn');
+            if (!w || !h || w <= 0 || h <= 0) {
+                showToast('Informe largura e altura do vão para descontar.', 'warning');
                 return;
             }
 
-            const name = nameInput.value.trim() || `Vão (${formatBR(width)}x${formatBR(height)})`;
-            addDeduction(name, width, height);
-
-            nameInput.value = '';
-            widthInput.value = '';
-            heightInput.value = '';
+            addDeduction(name, w, h);
+            document.getElementById('ded-name').value = '';
+            document.getElementById('ded-width').value = '';
+            document.getElementById('ded-height').value = '';
         }
 
-        function removeMeasurement(type, id) {
-            if (type === 'surface') {
-                state.surfaces = state.surfaces.filter(s => s.id !== id);
-            } else {
-                state.deductions = state.deductions.filter(d => d.id !== id);
-            }
-            recalculateArea(true);
-            showToast('Item removido da lista.', 'info');
+        function removeMeasurement(id) {
+            state.measurements = state.measurements.filter(item => item.id !== id);
+            saveState();
+            renderMeasurements();
         }
 
         function clearAllMeasurements() {
-            state.surfaces = [];
-            state.deductions = [];
-            recalculateArea(true);
-            showToast('Todas as medidas foram zeradas.', 'warn');
+            if (state.measurements.length === 0) return;
+            state.measurements = [];
+            saveState();
+            renderMeasurements();
+            showToast('Todas as medidas foram limpas.', 'info');
         }
 
-        function getNetArea() {
-            const bruta = state.surfaces.reduce((acc, item) => acc + item.area, 0);
-            const desconto = state.deductions.reduce((acc, item) => acc + item.area, 0);
-            return {
-                bruta,
-                desconto,
-                liquida: Math.max(0, bruta - desconto)
-            };
-        }
+        function renderMeasurements() {
+            const { gross, deduction, net } = getAreaTotals();
 
-        function recalculateArea(syncCalculators = false) {
-            const { bruta, desconto, liquida } = getNetArea();
+            document.getElementById('header-total-area').textContent = `${formatBR(net)} m²`;
+            document.getElementById('area-liquida-display').textContent = `${formatBR(net)} m²`;
+            document.getElementById('area-bruta-display').textContent = `${formatBR(gross)} m²`;
+            document.getElementById('area-desconto-display').textContent = `${formatBR(deduction)} m²`;
 
-            document.getElementById('area-bruta-display').textContent = `${formatBR(bruta)} m²`;
-            document.getElementById('area-desconto-display').textContent = `${formatBR(desconto)} m²`;
-            document.getElementById('area-liquida-display').textContent = `${formatBR(liquida)} m²`;
-            document.getElementById('header-total-area').textContent = `${formatBR(liquida)} m²`;
-
-            renderMeasurementsList();
-
-            if (syncCalculators) {
-                document.getElementById('paint-area-input').value = liquida.toFixed(2);
-                document.getElementById('massa-area-input').value = liquida.toFixed(2);
-                calculatePaint();
-                calculateMassa();
-            }
-        }
-
-        function renderMeasurementsList() {
-            const container = document.getElementById('measurements-list');
-            if (state.surfaces.length === 0 && state.deductions.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-8 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200">
-                        <i class="fa-solid fa-ruler-horizontal text-3xl text-slate-300 mb-2"></i>
-                        <p class="font-bold text-slate-500">Nenhuma parede ou teto lançado ainda.</p>
-                        <p class="text-xs text-slate-400">Use o formulário acima para começar a medir.</p>
+            const listEl = document.getElementById('measurements-list');
+            if (state.measurements.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-8 px-4 rounded-2xl bg-slate-950 border border-dashed border-slate-700 text-slate-400">
+                        <i class="fa-solid fa-ruler text-3xl mb-2 text-slate-600"></i>
+                        <p class="font-bold text-slate-300">Nenhuma parede ou desconto lançado ainda.</p>
+                        <p class="text-xs mt-1">Adicione suas medidas acima ou digite a área direto nas abas de Tinta e Massa.</p>
                     </div>
                 `;
                 return;
             }
 
-            let html = '';
-
-            state.surfaces.forEach(s => {
-                html += `
-                    <div class="flex items-center justify-between p-3.5 bg-cobalt-50/70 border border-cobalt-200 rounded-2xl">
-                        <div>
-                            <div class="font-extrabold text-slate-900 text-sm md:text-base">${s.name}</div>
-                            <div class="text-xs font-semibold text-cobalt-700">
-                                ${formatBR(s.width)}m × ${formatBR(s.height)}m
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <span class="font-black text-cobalt-800 text-base md:text-lg">+ ${formatBR(s.area)} m²</span>
-                            <button onclick="removeMeasurement('surface', ${s.id})" class="w-9 h-9 rounded-xl bg-white hover:bg-red-50 text-red-500 border border-slate-200 flex items-center justify-center transition" title="Remover">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            });
-
-            state.deductions.forEach(d => {
-                html += `
-                    <div class="flex items-center justify-between p-3.5 bg-vibrantOrange-50/70 border border-vibrantOrange-200 rounded-2xl">
-                        <div>
-                            <div class="font-extrabold text-vibrantOrange-900 text-sm md:text-base">
-                                <i class="fa-solid fa-door-open mr-1"></i> ${d.name}
-                            </div>
-                            <div class="text-xs font-semibold text-vibrantOrange-700">
-                                Desconto: ${formatBR(d.width)}m × ${formatBR(d.height)}m
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <span class="font-black text-vibrantOrange-600 text-base md:text-lg">- ${formatBR(d.area)} m²</span>
-                            <button onclick="removeMeasurement('deduction', ${d.id})" class="w-9 h-9 rounded-xl bg-white hover:bg-red-50 text-red-500 border border-slate-200 flex items-center justify-center transition" title="Remover">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            });
-
-            container.innerHTML = html;
-        }
-
-        function sendAreaTo(targetTab) {
-            const { liquida } = getNetArea();
-            document.getElementById('paint-area-input').value = liquida.toFixed(2);
-            document.getElementById('massa-area-input').value = liquida.toFixed(2);
-            calculatePaint();
-            calculateMassa();
-            switchTab(targetTab);
-            showToast(`Área de ${formatBR(liquida)} m² enviada!`, 'success');
-        }
-
-        // ==========================================
-        // 6. CALCULADORA DE TINTAS & DILUIÇÃO
-        // ==========================================
-        function renderPaintCards() {
-            const container = document.getElementById('paint-type-cards');
-            container.innerHTML = PAINT_CATALOG.map(paint => {
-                const isSelected = paint.id === state.selectedPaintId;
+            listEl.innerHTML = state.measurements.map(item => {
+                const isDed = item.type === 'deduction';
                 return `
-                    <button type="button" onclick="selectPaint('${paint.id}')"
-                        class="text-left p-4 rounded-2xl border-2 transition-all ${
-                            isSelected
-                            ? 'border-vibrantOrange-500 bg-vibrantOrange-50/60 shadow-md ring-2 ring-vibrantOrange-200'
-                            : 'border-slate-200 bg-slate-50/50 hover:border-cobalt-300'
-                        }">
-                        <div class="flex items-center justify-between gap-2 mb-1.5">
-                            <span class="text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full ${paint.tagColor}">
-                                ${paint.tag}
+                    <div class="flex items-center justify-between p-3.5 rounded-2xl border ${
+                        isDed ? 'bg-rose-950/50 border-rose-500/40' : 'bg-slate-950 border-slate-800'
+                    }">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl flex items-center justify-center font-black ${
+                                isDed ? 'bg-rose-900 text-rose-300' : 'bg-cobalt-950 text-sky-300 border border-sky-500/30'
+                            }">
+                                <i class="fa-solid ${isDed ? 'fa-minus' : 'fa-vector-square'}"></i>
                             </span>
-                            <i class="${isSelected ? 'fa-solid fa-circle-check text-vibrantOrange-500' : 'fa-regular fa-circle text-slate-300'} text-xl"></i>
+                            <div>
+                                <div class="font-extrabold text-white text-sm md:text-base">${item.name}</div>
+                                <div class="text-xs text-slate-400 font-semibold">${item.details}</div>
+                            </div>
                         </div>
-                        <div class="font-black text-slate-900 text-base leading-snug">${paint.name}</div>
-                        <div class="text-xs font-extrabold text-cobalt-700 mt-1">
-                            <i class="fa-solid fa-gauge-high mr-1"></i> Rendimento: ${paint.yieldRange}
+                        <div class="flex items-center gap-3">
+                            <span class="font-black text-base md:text-lg ${isDed ? 'text-rose-400' : 'text-emeraldGreen-400'}">
+                                ${isDed ? '-' : '+'}${formatBR(item.area)} m²
+                            </span>
+                            <button onclick="removeMeasurement(${item.id})" class="text-slate-400 hover:text-rose-400 p-2 rounded-xl transition" title="Remover item">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
                         </div>
-                        <p class="text-xs text-slate-600 mt-1 line-clamp-2">${paint.desc}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function sendAreaTo(destTab) {
+            const { net } = getAreaTotals();
+            if (net <= 0) {
+                showToast('Adicione medidas primeiro para enviar a metragem.', 'warning');
+                return;
+            }
+            if (destTab === 'tinta') {
+                document.getElementById('paint-area-input').value = net.toFixed(2);
+                calculatePaint();
+                switchTab('tinta');
+            } else if (destTab === 'massa') {
+                document.getElementById('massa-area-input').value = net.toFixed(2);
+                calculateMassa();
+                switchTab('massa');
+            }
+        }
+
+        function renderPaintTypeCards() {
+            const container = document.getElementById('paint-type-cards');
+            container.innerHTML = PAINT_TYPES.map(pt => {
+                const selected = pt.id === state.selectedPaintId;
+                return `
+                    <button type="button" onclick="selectPaintType('${pt.id}')" class="text-left p-4 rounded-2xl border-2 transition ${
+                        selected
+                            ? 'border-vibrantOrange-500 bg-orange-950/50 shadow-md ring-2 ring-vibrantOrange-500/30'
+                            : 'border-slate-800 bg-slate-950 hover:border-slate-600'
+                    }">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="font-black text-white text-base">${pt.name}</span>
+                            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${pt.tagColor}">${pt.tag}</span>
+                        </div>
+                        <p class="text-xs text-slate-300 mb-2">${pt.desc}</p>
+                        <div class="text-xs font-extrabold text-goldYellow-300">
+                            Rendimento base: ~${formatBR(pt.yieldPerCoat, 1)} m²/L por demão
+                        </div>
                     </button>
                 `;
             }).join('');
         }
 
-        function selectPaint(id) {
+        function selectPaintType(id) {
             state.selectedPaintId = id;
-            // Se escolher Selador ou Fundo Preparador, sugere automaticamente 1 demão
-            if (id === 'selador_acrilico' || id === 'fundo_preparador') {
-                setCoats(1, false);
-            } else if (state.coats === 1) {
-                setCoats(2, false);
-            }
-            renderPaintCards();
+            saveState();
+            renderPaintTypeCards();
             calculatePaint();
         }
 
-        function setCoats(num, recalc = true) {
-            state.coats = num;
+        function setCoats(num) {
+            state.paintCoats = num;
+            saveState();
             document.querySelectorAll('.coat-btn').forEach(btn => {
-                if (parseInt(btn.dataset.coats) === num) {
-                    btn.className = 'coat-btn py-3 rounded-2xl font-black text-lg border-2 border-vibrantOrange-500 bg-vibrantOrange-500 text-white shadow-md transition';
-                } else {
-                    btn.className = 'coat-btn py-3 rounded-2xl font-black text-lg border-2 border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition';
-                }
+                const isSelected = parseInt(btn.dataset.coats, 10) === num;
+                btn.className = `coat-btn py-3 rounded-2xl font-black text-lg border-2 transition ${
+                    isSelected
+                        ? 'border-vibrantOrange-500 bg-vibrantOrange-500 text-white shadow'
+                        : 'border-slate-700 bg-slate-950 text-slate-200'
+                }`;
             });
-            if (recalc) calculatePaint();
+            calculatePaint();
         }
 
-        function calculatePaintCans(liters) {
-            if (liters <= 0) return { latas18: 0, galoes36: 0, quartos09: 0, totalVolume: 0 };
+        function suggestPaintPackaging(liters) {
+            if (liters <= 0) {
+                return [
+                    { label: 'Lata 18L', qty: 0, desc: 'Galão/Lata grande' },
+                    { label: 'Galão 3,6L', qty: 0, desc: 'Embalagem média' },
+                    { label: 'Quarto 0,9L', qty: 0, desc: 'Retoque / pequeno' }
+                ];
+            }
 
             let remaining = liters;
-            let latas18 = Math.floor(remaining / 18);
-            remaining = remaining % 18;
+            const lata18 = Math.floor(remaining / 18);
+            remaining = +(remaining - lata18 * 18).toFixed(2);
 
-            // Se sobrar mais de 14.4L (4 galões de 3.6L), compensa pegar outra lata de 18L
+            let galao36 = 0;
+            let quarto09 = 0;
+
             if (remaining > 14.4) {
-                latas18 += 1;
-                remaining = 0;
+                return suggestPaintPackaging((lata18 + 1) * 18);
             }
 
-            let galoes36 = Math.floor(remaining / 3.6);
-            remaining = remaining % 3.6;
+            galao36 = Math.floor(remaining / 3.6);
+            remaining = +(remaining - galao36 * 3.6).toFixed(2);
 
-            // Se sobrar mais de 2.7L (3 quartos de 0.9L), compensa pegar 1 galão de 3.6L
-            if (remaining > 2.7) {
-                galoes36 += 1;
-                remaining = 0;
+            if (remaining > 0) {
+                quarto09 = Math.ceil(remaining / 0.9);
+                if (quarto09 >= 4) {
+                    galao36 += 1;
+                    quarto09 = 0;
+                }
             }
 
-            let quartos09 = remaining > 0.05 ? Math.ceil(remaining / 0.9) : 0;
-
-            // Garante pelo menos 1 quarto se houver metragem > 0
-            if (latas18 === 0 && galoes36 === 0 && quartos09 === 0 && liters > 0) {
-                quartos09 = 1;
-            }
-
-            const totalVolume = (latas18 * 18) + (galoes36 * 3.6) + (quartos09 * 0.9);
-            return { latas18, galoes36, quartos09, totalVolume };
-        }
-
-        function formatWaterVolume(liters) {
-            if (liters < 1) {
-                return `${Math.round(liters * 1000)} mL`;
-            }
-            return `${formatBR(liters)} L (${Math.round(liters * 1000)} mL)`;
+            return [
+                { label: 'Lata 18L', qty: lata18, desc: 'Maior rendimento por litro' },
+                { label: 'Galão 3,6L', qty: galao36, desc: 'Ideal para áreas médias' },
+                { label: 'Quarto 0,9L', qty: quarto09, desc: 'Complemento / detalhes' }
+            ];
         }
 
         function calculatePaint() {
             const area = parseFloat(document.getElementById('paint-area-input').value) || 0;
             const conditionFactor = parseFloat(document.getElementById('wall-condition').value) || 1.0;
-            const paint = PAINT_CATALOG.find(p => p.id === state.selectedPaintId) || PAINT_CATALOG[1];
+            const pt = PAINT_TYPES.find(p => p.id === state.selectedPaintId) || PAINT_TYPES[1];
+            const coats = state.paintCoats;
 
-            // Rendimento efetivo ajustado pela absorção da parede
-            const effectiveYield = paint.yieldPerLiter * conditionFactor;
-            // Litros totais = (Área * Demãos) / Rendimento por Litro
-            const totalLiters = area > 0 ? (area * state.coats) / effectiveYield : 0;
+            const effectiveYield = pt.yieldPerCoat * conditionFactor;
+            const litersPerCoat = area > 0 ? (area / effectiveYield) : 0;
+            const totalPureLiters = litersPerCoat * coats;
 
-            document.getElementById('result-paint-name').textContent = paint.name;
+            const waterFirstCoat = litersPerCoat * pt.dilute1;
+            const waterNextCoats = coats > 1 ? (litersPerCoat * (coats - 1) * pt.diluteNext) : 0;
+            const totalWater = waterFirstCoat + waterNextCoats;
+
+            document.getElementById('result-paint-name').textContent = pt.name;
             document.getElementById('result-paint-specs').textContent =
-                `Rendimento considerado: ${formatBR(effectiveYield)} m²/L por demão • ${state.coats} demão(s) • Área: ${formatBR(area)} m²`;
-            document.getElementById('result-paint-liters').textContent = `${formatBR(totalLiters)} L`;
+                `Rendimento ajustado: ${formatBR(effectiveYield, 1)} m²/L por demão • ${coats} ${coats === 1 ? 'demão' : 'demãos'}`;
+            document.getElementById('result-paint-liters').textContent = `${formatBR(totalPureLiters, 1)} L`;
 
-            // Embalagens
-            const cans = calculatePaintCans(totalLiters);
-            const cansContainer = document.getElementById('paint-cans-suggestion');
-            cansContainer.innerHTML = `
-                <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5 flex items-center justify-between">
-                    <div>
-                        <div class="text-xs text-slate-300 font-bold">Lata Grande</div>
-                        <div class="font-black text-base">18 Litros</div>
-                    </div>
-                    <span class="text-3xl font-black text-goldYellow-400">${cans.latas18}x</span>
+            const cans = suggestPaintPackaging(totalPureLiters);
+            document.getElementById('paint-cans-suggestion').innerHTML = cans.map(c => `
+                <div class="p-3.5 rounded-2xl border ${
+                    c.qty > 0 ? 'bg-emerald-950/60 border-emeraldGreen-500/50' : 'bg-slate-950/70 border-slate-800 opacity-65'
+                }">
+                    <div class="text-xs font-bold uppercase ${c.qty > 0 ? 'text-emeraldGreen-400' : 'text-slate-400'}">${c.label}</div>
+                    <div class="text-2xl font-black text-white mt-0.5">${c.qty} un.</div>
+                    <div class="text-xs text-slate-400 mt-0.5">${c.desc}</div>
                 </div>
-                <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5 flex items-center justify-between">
-                    <div>
-                        <div class="text-xs text-slate-300 font-bold">Galão Padrão</div>
-                        <div class="font-black text-base">3,6 Litros</div>
-                    </div>
-                    <span class="text-3xl font-black text-vibrantOrange-400">${cans.galoes36}x</span>
+            `).join('');
+
+            document.getElementById('dilution-rule-text').textContent = pt.ruleText;
+
+            const fmtVol = (liters) => {
+                if (liters < 1 && liters > 0) {
+                    return `${Math.round(liters * 1000)} mL (${formatBR(liters, 2)} L)`;
+                }
+                return `${formatBR(liters, 2)} L`;
+            };
+
+            document.getElementById('dilution-cards').innerHTML = `
+                <div class="p-3.5 rounded-2xl bg-sky-950/60 border border-sky-500/40">
+                    <div class="text-xs font-extrabold uppercase text-sky-300">1ª Demão (${Math.round(pt.dilute1 * 100)}% água)</div>
+                    <div class="text-xl font-black text-white mt-1">${fmtVol(waterFirstCoat)}</div>
+                    <div class="text-xs text-slate-300 mt-0.5">Sobre ${formatBR(litersPerCoat, 1)} L de tinta</div>
                 </div>
-                <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5 flex items-center justify-between">
-                    <div>
-                        <div class="text-xs text-slate-300 font-bold">Quarto / Retoque</div>
-                        <div class="font-black text-base">900 mL (0,9L)</div>
+                <div class="p-3.5 rounded-2xl bg-indigo-950/60 border border-indigo-400/40">
+                    <div class="text-xs font-extrabold uppercase text-indigo-300">
+                        ${coats > 1 ? `Demais Demãos (${Math.round(pt.diluteNext * 100)}% água)` : 'Demais Demãos'}
                     </div>
-                    <span class="text-3xl font-black text-emeraldGreen-400">${cans.quartos09}x</span>
+                    <div class="text-xl font-black text-white mt-1">${coats > 1 ? fmtVol(waterNextCoats) : '0,00 L'}</div>
+                    <div class="text-xs text-slate-300 mt-0.5">
+                        ${coats > 1 ? `Para ${coats - 1} ${coats - 1 === 1 ? 'demão extra' : 'demãos extras'}` : 'Apenas 1 demão selecionada'}
+                    </div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-amber-950/50 border border-goldYellow-400/40">
+                    <div class="text-xs font-extrabold uppercase text-goldYellow-300">Total de Água na Obra</div>
+                    <div class="text-xl font-black text-goldYellow-300 mt-1">${fmtVol(totalWater)}</div>
+                    <div class="text-xs text-slate-300 mt-0.5">Água limpa sem impurezas</div>
                 </div>
             `;
-
-            // Cálculo Exato de Diluição
-            document.getElementById('dilution-rule-text').textContent = `Orientação técnica: ${paint.dilutionLabel}`;
-
-            const litersPerCoat = state.coats > 0 ? totalLiters / state.coats : 0;
-            const waterFirstCoat = litersPerCoat * (paint.dilutionFirst / 100);
-            const waterOtherCoats = state.coats > 1
-                ? (litersPerCoat * (state.coats - 1)) * (paint.dilutionNext / 100)
-                : 0;
-            const totalWater = waterFirstCoat + waterOtherCoats;
-
-            const dilutionCards = document.getElementById('dilution-cards');
-            if (state.coats === 1) {
-                dilutionCards.innerHTML = `
-                    <div class="bg-white/10 rounded-xl p-3.5 border border-cyan-500/30 sm:col-span-2">
-                        <span class="text-xs font-bold text-cyan-300 uppercase">Demão Única (${paint.dilutionFirst}% de água)</span>
-                        <div class="text-xl font-black text-white mt-1">+ ${formatWaterVolume(waterFirstCoat)}</div>
-                        <div class="text-xs text-slate-300 mt-0.5">Para diluir os ${formatBR(totalLiters)} L de produto</div>
-                    </div>
-                    <div class="bg-cyan-500/20 rounded-xl p-3.5 border border-cyan-400">
-                        <span class="text-xs font-bold text-cyan-200 uppercase">Mistura Final Pronta</span>
-                        <div class="text-xl font-black text-goldYellow-300 mt-1">${formatBR(totalLiters + totalWater)} Litros</div>
-                        <div class="text-xs text-cyan-100 mt-0.5">Tinta + Água Potável</div>
-                    </div>
-                `;
-            } else {
-                dilutionCards.innerHTML = `
-                    <div class="bg-white/10 rounded-xl p-3.5 border border-cyan-500/30">
-                        <span class="text-xs font-bold text-cyan-300 uppercase">1ª Demão (${paint.dilutionFirst}% água)</span>
-                        <div class="text-lg font-black text-white mt-1">+ ${formatWaterVolume(waterFirstCoat)}</div>
-                        <div class="text-[11px] text-slate-300 mt-0.5">Em ${formatBR(litersPerCoat)} L de tinta pura</div>
-                    </div>
-                    <div class="bg-white/10 rounded-xl p-3.5 border border-cyan-500/30">
-                        <span class="text-xs font-bold text-cyan-300 uppercase">Demais ${state.coats - 1} Demão(s) (${paint.dilutionNext}%)</span>
-                        <div class="text-lg font-black text-white mt-1">+ ${formatWaterVolume(waterOtherCoats)}</div>
-                        <div class="text-[11px] text-slate-300 mt-0.5">Em ${formatBR(litersPerCoat * (state.coats - 1))} L de tinta pura</div>
-                    </div>
-                    <div class="bg-cyan-500/20 rounded-xl p-3.5 border border-cyan-400">
-                        <span class="text-xs font-bold text-cyan-200 uppercase">Água Total na Obra</span>
-                        <div class="text-lg font-black text-goldYellow-300 mt-1">${formatWaterVolume(totalWater)}</div>
-                        <div class="text-[11px] text-cyan-100 mt-0.5">Rende ${formatBR(totalLiters + totalWater)} L diluídos</div>
-                    </div>
-                `;
-            }
-
-            // Salva para o resumo final
-            let cansList = [];
-            if (cans.latas18 > 0) cansList.push(`${cans.latas18}x Lata 18L`);
-            if (cans.galoes36 > 0) cansList.push(`${cans.galoes36}x Galão 3,6L`);
-            if (cans.quartos09 > 0) cansList.push(`${cans.quartos09}x Quarto 900mL`);
-
-            state.lastPaintResult = {
-                paintName: paint.name,
-                area,
-                coats: state.coats,
-                liters: totalLiters,
-                cansText: cansList.length ? cansList.join(' + ') : '0 embalagens',
-                dilutionText: `${paint.dilutionLabel} (Total aprox. ${formatWaterVolume(totalWater)} de água)`
-            };
         }
 
-        // ==========================================
-        // 7. CALCULADORA DE MASSA CORRIDA / ACRÍLICA
-        // ==========================================
         function selectMassaType(type) {
             state.massaType = type;
-            const btnPva = document.getElementById('btn-massa-pva');
-            const btnAcr = document.getElementById('btn-massa-acrilica');
-            const chkPva = document.getElementById('check-massa-pva');
-            const chkAcr = document.getElementById('check-massa-acrilica');
+            saveState();
+
+            const pvaBtn = document.getElementById('btn-massa-pva');
+            const acrBtn = document.getElementById('btn-massa-acrilica');
+            const pvaCheck = document.getElementById('check-massa-pva');
+            const acrCheck = document.getElementById('check-massa-acrilica');
 
             if (type === 'pva') {
-                btnPva.className = 'text-left p-5 rounded-3xl border-4 border-emeraldGreen-500 bg-white shadow-md transition';
-                chkPva.className = 'fa-solid fa-circle-check text-2xl text-emeraldGreen-600';
-                btnAcr.className = 'text-left p-5 rounded-3xl border-2 border-slate-200 bg-white shadow-sm hover:border-cobalt-300 transition';
-                chkAcr.className = 'fa-regular fa-circle text-2xl text-slate-300';
+                pvaBtn.className = 'text-left p-5 rounded-3xl border-4 border-emeraldGreen-400 bg-slate-900 shadow-md transition';
+                acrBtn.className = 'text-left p-5 rounded-3xl border-2 border-slate-700 bg-slate-900/70 shadow transition';
+                pvaCheck.className = 'fa-solid fa-circle-check text-2xl text-emeraldGreen-400';
+                acrCheck.className = 'fa-regular fa-circle text-2xl text-slate-500';
             } else {
-                btnAcr.className = 'text-left p-5 rounded-3xl border-4 border-cobalt-600 bg-white shadow-md transition';
-                chkAcr.className = 'fa-solid fa-circle-check text-2xl text-cobalt-600';
-                btnPva.className = 'text-left p-5 rounded-3xl border-2 border-slate-200 bg-white shadow-sm hover:border-emeraldGreen-300 transition';
-                chkPva.className = 'fa-regular fa-circle text-2xl text-slate-300';
+                acrBtn.className = 'text-left p-5 rounded-3xl border-4 border-sky-400 bg-slate-900 shadow-md transition';
+                pvaBtn.className = 'text-left p-5 rounded-3xl border-2 border-slate-700 bg-slate-900/70 shadow transition';
+                acrCheck.className = 'fa-solid fa-circle-check text-2xl text-sky-400';
+                pvaCheck.className = 'fa-regular fa-circle text-2xl text-slate-500';
             }
             calculateMassa();
         }
 
-        function calculateMassaPackages(kg) {
-            if (kg <= 0) return { barricas25: 0, galoes55: 0, quartos15: 0 };
+        function setMassaCoats(num) {
+            state.massaCoats = num;
+            saveState();
+            document.querySelectorAll('.mcoat-btn').forEach(btn => {
+                const selected = parseInt(btn.dataset.mcoats, 10) === num;
+                btn.className = `mcoat-btn py-3 rounded-2xl font-black text-base border-2 transition ${
+                    selected
+                        ? 'border-emeraldGreen-400 bg-emeraldGreen-600 text-white shadow'
+                        : 'border-slate-700 bg-slate-950 text-slate-200'
+                }`;
+            });
+            calculateMassa();
+        }
+
+        function suggestMassaPackaging(kg) {
+            if (kg <= 0) {
+                return [
+                    { label: 'Barrica / Saco 25kg', qty: 0, desc: 'Áreas grandes' },
+                    { label: 'Galão 5,5kg / 6kg', qty: 0, desc: 'Áreas médias' },
+                    { label: 'Lata / Pote 1,5kg', qty: 0, desc: 'Pequenos reparos' }
+                ];
+            }
 
             let rem = kg;
-            let barricas25 = Math.floor(rem / 25);
-            rem = rem % 25;
+            const b25 = Math.floor(rem / 25);
+            rem = +(rem - b25 * 25).toFixed(2);
 
-            // Se sobrar mais de 16.5kg (3 galões de 5.5kg), compensa 1 barrica/balde de 25kg
-            if (rem > 16.5) {
-                barricas25 += 1;
-                rem = 0;
-            }
+            const g55 = Math.floor(rem / 5.5);
+            rem = +(rem - g55 * 5.5).toFixed(2);
 
-            let galoes55 = Math.floor(rem / 5.5);
-            rem = rem % 5.5;
+            const p15 = rem > 0 ? Math.ceil(rem / 1.5) : 0;
 
-            // Se sobrar mais de 4.5kg (3 quartos de 1.5kg), compensa 1 galão de 5.5kg
-            if (rem > 4.5) {
-                galoes55 += 1;
-                rem = 0;
-            }
-
-            let quartos15 = rem > 0.1 ? Math.ceil(rem / 1.5) : 0;
-            if (barricas25 === 0 && galoes55 === 0 && quartos15 === 0 && kg > 0) {
-                quartos15 = 1;
-            }
-
-            return { barricas25, galoes55, quartos15 };
+            return [
+                { label: 'Barrica / Saco 25kg', qty: b25, desc: 'Melhor custo-benefício por kg' },
+                { label: 'Galão 5,5kg / 6kg', qty: g55, desc: 'Prático para ambientes menores' },
+                { label: 'Lata / Pote 1,5kg', qty: p15, desc: 'Ajuste fino / retoques' }
+            ];
         }
 
         function calculateMassa() {
             const area = parseFloat(document.getElementById('massa-area-input').value) || 0;
-            const yieldM2PerKg = parseFloat(document.getElementById('massa-surface').value) || 2.0;
-            const coats = parseInt(document.getElementById('massa-coats').value) || 2;
+            const surfaceFactor = parseFloat(document.getElementById('massa-surface').value) || 1.0;
+            const isPva = state.massaType === 'pva';
 
-            // Total kg = (Área * Demãos) / Rendimento (m²/kg por demão)
-            const totalKg = area > 0 ? (area * coats) / yieldM2PerKg : 0;
-            const kgPerM2PerCoat = 1 / yieldM2PerKg;
+            const baseYield = isPva ? 2.1 : 1.8;
+            const effectiveYield = baseYield * surfaceFactor;
+            const totalKg = area > 0 ? (area / effectiveYield) * state.massaCoats : 0;
 
-            const title = state.massaType === 'pva'
-                ? 'Massa Corrida PVA (Uso Interno Seco)'
-                : 'Massa Acrílica (Externa & Interna Úmida)';
+            document.getElementById('result-massa-title').textContent = isPva ? 'Massa Corrida PVA' : 'Massa Acrílica';
+            document.getElementById('result-massa-specs').textContent =
+                `Rendimento ajustado: ~${formatBR(effectiveYield, 1)} m²/kg por demão • ${state.massaCoats} ${state.massaCoats === 1 ? 'demão' : 'demãos'}`;
+            document.getElementById('result-massa-kg').textContent = `${formatBR(totalKg, 1)} kg`;
 
-            document.getElementById('result-massa-title').textContent = title;
-            document.getElementById('result-massa-desc').textContent =
-                `Rendimento: ${formatBR(yieldM2PerKg)} m²/kg (${formatBR(kgPerM2PerCoat)} kg/m²) • ${coats} demão(s) • Área: ${formatBR(area)} m²`;
-            document.getElementById('result-massa-kg').textContent = `${formatBR(totalKg)} kg`;
-
-            const pkgs = calculateMassaPackages(totalKg);
-            const pkgContainer = document.getElementById('massa-packages-suggestion');
-            pkgContainer.innerHTML = `
-                <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5 flex items-center justify-between">
-                    <div>
-                        <div class="text-xs text-slate-300 font-bold">Barrica / Balde</div>
-                        <div class="font-black text-base">25 kg (ou 20kg)</div>
-                    </div>
-                    <span class="text-3xl font-black text-emeraldGreen-400">${pkgs.barricas25}x</span>
+            const packs = suggestMassaPackaging(totalKg);
+            document.getElementById('massa-pack-suggestion').innerHTML = packs.map(p => `
+                <div class="p-3.5 rounded-2xl border ${
+                    p.qty > 0 ? 'bg-amber-950/60 border-goldYellow-400/50' : 'bg-slate-950/70 border-slate-800 opacity-65'
+                }">
+                    <div class="text-xs font-bold uppercase ${p.qty > 0 ? 'text-goldYellow-300' : 'text-slate-400'}">${p.label}</div>
+                    <div class="text-2xl font-black text-white mt-0.5">${p.qty} un.</div>
+                    <div class="text-xs text-slate-400 mt-0.5">${p.desc}</div>
                 </div>
-                <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5 flex items-center justify-between">
-                    <div>
-                        <div class="text-xs text-slate-300 font-bold">Galão Médio</div>
-                        <div class="font-black text-base">5,5 kg (ou 6kg)</div>
-                    </div>
-                    <span class="text-3xl font-black text-goldYellow-400">${pkgs.galoes55}x</span>
-                </div>
-                <div class="bg-white/10 border border-white/15 rounded-2xl p-3.5 flex items-center justify-between">
-                    <div>
-                        <div class="text-xs text-slate-300 font-bold">Quarto / Retoque</div>
-                        <div class="font-black text-base">1,5 kg</div>
-                    </div>
-                    <span class="text-3xl font-black text-cyan-300">${pkgs.quartos15}x</span>
-                </div>
-            `;
+            `).join('');
 
-            let pkgList = [];
-            if (pkgs.barricas25 > 0) pkgList.push(`${pkgs.barricas25}x Barrica/Balde 25kg`);
-            if (pkgs.galoes55 > 0) pkgList.push(`${pkgs.galoes55}x Galão 5,5kg`);
-            if (pkgs.quartos15 > 0) pkgList.push(`${pkgs.quartos15}x Quarto 1,5kg`);
-
-            state.lastMassaResult = {
-                massaName: title,
-                area,
-                coats,
-                kg: totalKg,
-                packagesText: pkgList.length ? pkgList.join(' + ') : '0 embalagens'
-            };
-        }
-
-        // ==========================================
-        // 8. RESUMO TÉCNICO & COMPARTILHAMENTO
-        // ==========================================
-        function buildSummaryString() {
-            const clientName = document.getElementById('project-client-name').value.trim();
-            const { bruta, desconto, liquida } = getNetArea();
-            const p = state.lastPaintResult;
-            const m = state.lastMassaResult;
-
-            let lines = [];
-            lines.push('🎨 *LEVANTAMENTO TÉCNICO DE PINTURA*');
-            if (clientName) lines.push(`📌 *Obra:* ${clientName}`);
-            lines.push('----------------------------------------');
-            lines.push('📐 *1. MEDIDAS E ÁREA (m²)*');
-            if (state.surfaces.length > 0) {
-                state.surfaces.forEach(s => {
-                    lines.push(`• ${s.name}: ${formatBR(s.width)}m x ${formatBR(s.height)}m = ${formatBR(s.area)} m²`);
-                });
+            const alertBox = document.getElementById('massa-alert-box');
+            if (isPva) {
+                alertBox.className = 'bg-amber-950/60 border-l-4 border-goldYellow-400 p-4 rounded-2xl text-sm text-amber-100';
+                alertBox.innerHTML = `
+                    <strong>Atenção (Massa Corrida PVA):</strong> Use somente em áreas internas secas. Aguarde secagem entre demãos (cerca de 3h a 4h) e lixe com lixa grão 180 ou 220 antes de aplicar fundo/tinta.
+                `;
             } else {
-                lines.push('• Metragem informada manualmente nas calculadoras');
+                alertBox.className = 'bg-sky-950/70 border-l-4 border-sky-400 p-4 rounded-2xl text-sm text-sky-100';
+                alertBox.innerHTML = `
+                    <strong>Atenção (Massa Acrílica):</strong> Indicada para áreas externas e úmidas. Após secar, ela fica bem mais firme que a PVA — lixe no prazo recomendado pelo fabricante (geralmente entre 4h e 6h) com lixa grão 150 ou 180.
+                `;
             }
-            if (state.deductions.length > 0) {
-                lines.push(`• Descontos (Portas/Janelas): -${formatBR(desconto)} m²`);
-            }
-            lines.push(`✅ *Área Líquida Total:* ${formatBR(liquida)} m²`);
-            lines.push('');
-
-            lines.push('🖌️ *2. TINTA E DILUIÇÃO*');
-            lines.push(`• Produto: ${p.paintName}`);
-            lines.push(`• Área: ${formatBR(p.area)} m² (${p.coats} demão(s))`);
-            lines.push(`• Volume Líquido: *${formatBR(p.liters)} Litros*`);
-            lines.push(`• Embalagens sugeridas: *${p.cansText}*`);
-            lines.push(`• Diluição (Água limpa): ${p.dilutionText}`);
-            lines.push('');
-
-            lines.push('🧱 *3. MASSA DE NIVELAMENTO*');
-            lines.push(`• Produto: ${m.massaName}`);
-            lines.push(`• Área: ${formatBR(m.area)} m² (${m.coats} demão(s))`);
-            lines.push(`• Peso Estimado: *${formatBR(m.kg)} kg*`);
-            lines.push(`• Embalagens sugeridas: *${m.packagesText}*`);
-            lines.push('----------------------------------------');
-            lines.push('Gerado via PintorPro • Apenas quantidades técnicas');
-
-            return lines.join('\n');
         }
 
-        function updateSummaryText() {
-            calculatePaint();
-            calculateMassa();
-            document.getElementById('summary-preview-box').textContent = buildSummaryString();
+        function buildSummaryText() {
+            const { gross, deduction, net } = getAreaTotals();
+            const paintArea = parseFloat(document.getElementById('paint-area-input').value) || net;
+            const pt = PAINT_TYPES.find(p => p.id === state.selectedPaintId) || PAINT_TYPES[1];
+            const conditionFactor = parseFloat(document.getElementById('wall-condition').value) || 1.0;
+
+            const effectiveYield = pt.yieldPerCoat * conditionFactor;
+            const litersPerCoat = paintArea > 0 ? (paintArea / effectiveYield) : 0;
+            const totalPureLiters = litersPerCoat * state.paintCoats;
+            const water1 = litersPerCoat * pt.dilute1;
+            const waterNext = state.paintCoats > 1 ? (litersPerCoat * (state.paintCoats - 1) * pt.diluteNext) : 0;
+
+            const cans = suggestPaintPackaging(totalPureLiters)
+                .filter(c => c.qty > 0)
+                .map(c => `${c.qty}x ${c.label}`)
+                .join(' + ') || '0 un.';
+
+            const massaArea = parseFloat(document.getElementById('massa-area-input').value) || net;
+            const isPva = state.massaType === 'pva';
+            const massaSurfaceFactor = parseFloat(document.getElementById('massa-surface').value) || 1.0;
+            const massaYield = (isPva ? 2.1 : 1.8) * massaSurfaceFactor;
+            const totalMassaKg = massaArea > 0 ? (massaArea / massaYield) * state.massaCoats : 0;
+
+            const packs = suggestMassaPackaging(totalMassaKg)
+                .filter(p => p.qty > 0)
+                .map(p => `${p.qty}x ${p.label}`)
+                .join(' + ') || '0 un.';
+
+            return [
+                'PINTORPRO • RESUMO TÉCNICO (SEM VALORES)',
+                '----------------------------------------',
+                `Área Bruta: ${formatBR(gross)} m² | Descontos: ${formatBR(deduction)} m²`,
+                `Área Líquida Calculada: ${formatBR(net)} m²`,
+                '',
+                'TINTA E DILUIÇÃO:',
+                `• Produto: ${pt.name}`,
+                `• Área base: ${formatBR(paintArea, 1)} m² | ${state.paintCoats} demão(s)`,
+                `• Tinta pura estimada: ${formatBR(totalPureLiters, 1)} L (${cans})`,
+                `• Água 1ª demão (${Math.round(pt.dilute1 * 100)}%): ${formatBR(water1, 2)} L`,
+                `• Água demais demãos (${Math.round(pt.diluteNext * 100)}%): ${formatBR(waterNext, 2)} L`,
+                '',
+                'MASSA DE NIVELAMENTO:',
+                `• Tipo: ${isPva ? 'Massa Corrida PVA (Interno)' : 'Massa Acrílica (Externo/Úmido)'}`,
+                `• Área base: ${formatBR(massaArea, 1)} m² | ${state.massaCoats} demão(s)`,
+                `• Quantidade estimada: ${formatBR(totalMassaKg, 1)} kg (${packs})`
+            ].join('\n');
         }
 
-        function copyTechnicalSummary() {
-            const text = buildSummaryString();
-            const tempTextarea = document.createElement('textarea');
-            tempTextarea.value = text;
-            tempTextarea.style.position = 'fixed';
-            tempTextarea.style.opacity = '0';
-            document.body.appendChild(tempTextarea);
-            tempTextarea.select();
-            try {
-                document.execCommand('copy');
-                showToast('Lista técnica copiada para a área de transferência!', 'success');
-            } catch (err) {
-                showToast('Não foi possível copiar automaticamente.', 'warn');
+        function updateSummaryReport() {
+            document.getElementById('summary-text-box').textContent = buildSummaryText();
+        }
+
+        function copySummary() {
+            const text = buildSummaryText();
+            document.getElementById('summary-text-box').textContent = text;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast('Ficha técnica copiada!', 'success'))
+                    .catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
             }
-            document.body.removeChild(tempTextarea);
+        }
+
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('Ficha técnica copiada!', 'success');
         }
 
         function shareWhatsApp() {
-            const text = encodeURIComponent(buildSummaryString());
-            window.open(`https://wa.me/?text=${text}`, '_blank');
+            const text = encodeURIComponent(buildSummaryText());
+            window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
         }
 
-        // ==========================================
-        // 9. INICIALIZAÇÃO AO CARREGAR A PÁGINA
-        // ==========================================
-        window.addEventListener('DOMContentLoaded', () => {
-            renderPaintCards();
-            recalculateArea(true);
-            updateSummaryText();
-        });
+        function initApp() {
+            loadState();
+            renderMeasurements();
+            renderPaintTypeCards();
+            setCoats(state.paintCoats);
+            selectMassaType(state.massaType);
+            setMassaCoats(state.massaCoats);
+
+            const { net } = getAreaTotals();
+            document.getElementById('paint-area-input').value = net > 0 ? net.toFixed(2) : '0';
+            document.getElementById('massa-area-input').value = net > 0 ? net.toFixed(2) : '0';
+
+            calculatePaint();
+            calculateMassa();
+            updateSummaryReport();
+        }
+
+        document.addEventListener('DOMContentLoaded', initApp);
     </script>
 </body>
 </html>
